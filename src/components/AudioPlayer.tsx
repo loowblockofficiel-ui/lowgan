@@ -36,6 +36,7 @@ export default function AudioPlayer() {
   const barreMini = useRef<HTMLSpanElement | null>(null);
   const section = useRef<HTMLElement | null>(null);
   const [sectionVisible, setSectionVisible] = useState(true);
+  const verrouEcran = useRef<WakeLockSentinel | null>(null);
   const onde = useRef<HTMLSpanElement | null>(null);
   const analyse = useRef<{ ctx: AudioContext; analyseur: AnalyserNode } | null>(null);
   const [textesOuverts, setTextesOuverts] = useState<string[]>([]);
@@ -81,6 +82,53 @@ export default function AudioPlayer() {
       a.removeEventListener("play", lecture);
     };
   }, []);
+
+  // Écran allumé pendant l'écoute : le téléphone ne se met pas en veille tant qu'un son joue.
+  // Le verrou est rendu dès la pause ou la fin du son (et repris si on revient sur la page).
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("wakeLock" in navigator)) return;
+    const prendre = async () => {
+      if (verrouEcran.current || document.visibilityState !== "visible") return;
+      try {
+        const v = await navigator.wakeLock.request("screen");
+        verrouEcran.current = v;
+        v.addEventListener("release", () => {
+          if (verrouEcran.current === v) verrouEcran.current = null;
+        });
+      } catch {
+        verrouEcran.current = null;
+      }
+    };
+    const rendre = () => {
+      void verrouEcran.current?.release();
+      verrouEcran.current = null;
+    };
+    if (!joue) {
+      rendre();
+      return;
+    }
+    void prendre();
+    const auRetour = () => {
+      if (document.visibilityState === "visible") void prendre();
+    };
+    document.addEventListener("visibilitychange", auRetour);
+    return () => document.removeEventListener("visibilitychange", auRetour);
+  }, [joue]);
+
+  // Écran verrouillé et notifications : titre, nom de l'artiste, cover, lecture et pause.
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator) || typeof MediaMetadata === "undefined") return;
+    const e = site.extraits.liste.find((x) => x.id === enCours);
+    if (!e) return;
+    const cover = e.cover ? new URL(fichier(e.cover), window.location.href).href : undefined;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: e.titre,
+      artist: site.nom,
+      artwork: cover ? [{ src: cover, sizes: "192x192", type: "image/webp" }] : [],
+    });
+    navigator.mediaSession.setActionHandler("play", () => void audio.current?.play());
+    navigator.mediaSession.setActionHandler("pause", () => audio.current?.pause());
+  }, [enCours]);
 
   // Le mini-lecteur n'apparaît que quand la liste des sons n'est plus à l'écran.
   useEffect(() => {
