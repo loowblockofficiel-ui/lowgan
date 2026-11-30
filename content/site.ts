@@ -126,7 +126,7 @@ export const site = {
     texte: "Vous cherchez un artiste ? Écrivez-moi directement.",
     reseauxTitre: "Ailleurs",
     instagramLibelle: "Instagram",
-    photo: { src: "/photos/contact", alt: "Lowgan Ellsworth, la main tendue devant le visage" } as Photo,
+    photo: { src: "/photos/contact", alt: "Lowgan Ellsworth de profil, casquette et micro en main, en noir et blanc", couleur: true } as Photo,
   },
 
   // ---------- Mentions diverses ----------
