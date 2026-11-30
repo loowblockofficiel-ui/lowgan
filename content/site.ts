@@ -45,8 +45,8 @@ export const site = {
     instagram: "https://www.instagram.com/loowblock?lqvp=d2VtMGJ2eHp3dXV0",
     youtube: [
       { titre: "Mauvais Rêve", url: "https://youtu.be/c3LDSTQUfWE?si=mkIMk5hVgBiIUSr0" },
-      { titre: "Clip 2", url: "https://youtu.be/Xl-WKQB4V-8?feature=shared" },
-      { titre: "Clip 3", url: "https://youtu.be/uEn0PTvt_Hk?feature=shared" },
+      { titre: "RDL3", url: "https://youtu.be/Xl-WKQB4V-8?feature=shared" },
+      { titre: "Mémoires", url: "https://youtu.be/uEn0PTvt_Hk?feature=shared" },
     ],
   },
 
