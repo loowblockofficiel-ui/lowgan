@@ -48,23 +48,23 @@ Et juste à l'instant
 J'dois purger plus de 3 jugements
 J'suis singulier comme un phoenix
 L'oiseau d'Orun s'enflamme aussi très vite
-Conflagration, c'est nous qui sollicitons, j'sors la hache de Shango pour faire un homicide
+Conflagration, c'est nous qui sollicitent, j'sors la hache de Shango pour faire un homicide
 J'suis grand l'Reuf à MD, j'bicravais d'la MD
 J'représente ma zone 10, fondateur d'M7C
 Comme Ateyaba j'ai struc tel génie
-Ou si j'en suis là, p't-être grâce à Béni
-
-# Pont (2X)
-(Loow) Loowblock
-Recherché, donc j'ai dû quitter le bloc
-Pour plumer leur sort, j'ai dû égorger le coq
-Et le marabout, marabout a fait le job
+Ou si j'en suis là, p't-être grâce à Béni...
 
 # Refrain (2X)
 On s'en bat les yeukou de vos guerres
 J'raconte ma vérité, j'suis pas là pour plaire
 Pour la mémoire et l'sang de nos pères
-Pour la mémoire et l'sang de nos pères`,
+Pour la mémoire et l'sang de nos pères
+
+# (2X)
+(Loow) Loowblock
+Recherché, donc j'ai dû quitter le bloc
+Pour plumer leur sort, j'ai dû égorger le coq
+Et le marabout, marabout a fait le job`,
 
   "la-mue": `# Intro
 Low-Block, ils sont pas comme moi
