@@ -25,11 +25,13 @@ On a plus peur de la mort mais on a peur de vivre
 On a surtout peur de c'que l'on peut leur faire vivre
 Bande de chiens, vous êtes sur Aklebulan, et ici c'qu'on condamne, c'est la xénophobie
 
-# Pont (voix sombre cassée) ×2
+# Pont (2X)
 (Loow) Loowblock
 Recherché, donc j'ai dû quitter le bloc
 Pour plumer leur sort, j'ai dû égorger le coq
 Et le marabout, marabout a fait le job
+
+# Refrain (2X)
 On s'en bat les yeukou de vos guerres
 J'raconte ma vérité, j'suis pas là pour plaire
 Pour la mémoire et l'sang de nos pères
@@ -52,11 +54,13 @@ J'représente ma zone 10, fondateur d'M7C
 Comme Ateyaba j'ai struc tel génie
 Ou si j'en suis là, p't-être grâce à Béni
 
-# Pont ×2
+# Pont (2X)
 (Loow) Loowblock
 Recherché, donc j'ai dû quitter le bloc
 Pour plumer leur sort, j'ai dû égorger le coq
 Et le marabout, marabout a fait le job
+
+# Refrain (2X)
 On s'en bat les yeukou de vos guerres
 J'raconte ma vérité, j'suis pas là pour plaire
 Pour la mémoire et l'sang de nos pères
