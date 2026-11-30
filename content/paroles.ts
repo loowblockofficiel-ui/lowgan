@@ -119,7 +119,7 @@ B2B particulier, entreprendre, rapper, j'ai combiné
 Narsheitan, ils ont peur de l'enfer mais pas des ténèbres (Bizarre)
 Petit raciste ? (Bizarre)
 Apprends d'où tu viens, renoi
-Avant qu'on t'trouve bizarre
+Avant qu'on te trouve bizarre
 (Céleste)
 J'en suis à ma 7e création
 (Low-block, Low-block, Low-block) 5 h avant que la poule chante
@@ -148,7 +148,6 @@ Zéro 1, venu au monde en temps de guerre, pas très loin du barrage de Nangbét
 Pour rapper comme moi faut pas se lever tôt
 Mais pactiser avec l'ennemi du haut
 
-# ×2
 Les démons, les esprits mauvais veulent me dja
 Déjà dans le ventre de maman j'étais djan
 Par ici on combat le diable par la diable
