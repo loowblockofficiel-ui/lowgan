@@ -7,8 +7,8 @@ Page unique, statique, publiée sur GitHub Pages.
 | --- | --- | --- |
 | Code du site | GitHub, dépôt `loowblockofficiel-ui/lowgan` | Lowgan Ellsworth (Kodjo Arnold Assimado) |
 | Hébergement | GitHub Pages (gratuit) | même compte GitHub |
-| Adresse provisoire | https://loowblockofficiel-ui.github.io/lowgan/ | |
-| Nom de domaine | lowganellsworth.africa (pas encore acheté) | à compléter : vendeur, date de renouvellement |
+| Adresse du site | https://lowganellsworth.africa (l'ancienne adresse …github.io/lowgan redirige vers elle) | |
+| Nom de domaine | lowganellsworth.africa, acheté chez Namecheap (réglages DNS : 4 lignes A vers GitHub Pages + www en CNAME) | Lowgan Ellsworth. Date de renouvellement : à compléter |
 | Base de données | aucune | |
 
 Aucun mot de passe ne doit être écrit ici.
@@ -31,6 +31,11 @@ Le fondateur a choisi de ne pas compter les visites. Le code est en place mais n
 
 ## Discrétion
 La page est marquée « ne pas indexer » : Google et les autres moteurs ne l'affichent pas. Elle n'a pas de plan du site (sitemap). Le fichier robots.txt laisse passer les robots, pour que WhatsApp puisse afficher l'aperçu du lien.
+
+## Nom de domaine
+- Réglage côté GitHub : **Settings → Pages → Custom domain** = `lowganellsworth.africa`, case **Enforce HTTPS** cochée.
+- Réglage côté Namecheap (Advanced DNS) : A `@` → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 ; CNAME `www` → loowblockofficiel-ui.github.io.
+- Les rappels de renouvellement arrivent chez Namecheap sur l'email du compte : vérifier que c'est loowblock.officiel@gmail.com.
 
 ## Publier une nouvelle version
 Chaque envoi sur la branche `main` publie le site automatiquement (2 à 3 minutes).

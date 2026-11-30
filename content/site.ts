@@ -51,7 +51,7 @@ export const site = {
   },
 
   // ---------- Adresse du site (sans / à la fin) : à changer quand le domaine sera branché ----------
-  url: "https://loowblockofficiel-ui.github.io/lowgan",
+  url: "https://lowganellsworth.africa",
 
   // ---------- Page (titre de l'onglet, description, aperçu WhatsApp) ----------
   meta: {
