@@ -133,7 +133,7 @@ Rap nécro-spirituel, on compte pas seulement sur nos dieux
 De Lomé à Godomey j'roule en deux roues
 ALK-BULAN, sur les terres de Kama
 J'm'arrête jamais, même si y'a l'feu rouge
-A-ALK-BULAN, BULAN-BULAN
+ALK-BULAN, ALK-BULAN
 
 Financé
 Un problème, une solution
