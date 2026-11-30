@@ -74,11 +74,11 @@ export const site = {
     titre: "Les extraits",
     intro: "Des extraits prêts, à écouter maintenant. Le reste est en cours de tri et de mixage.",
     liste: [
-      { id: "loowblock", titre: "Loowblock", style: "Rap hardcore", lieu: "Lieu à fournir", fichier: "/audio/loowblock.mp3" },
-      { id: "la-mue", titre: "La Mue", style: "Rap introspectif", lieu: "Lieu à fournir", fichier: "/audio/la-mue.mp3" },
-      { id: "marche-biface", titre: "Marché biface", style: "Rap souverain", lieu: "Lieu à fournir", fichier: "/audio/marche-biface.mp3" },
-      { id: "gareth-morgan", titre: "Gareth Morgan", style: "Trap (rap brut)", lieu: "Lieu à fournir", fichier: "/audio/gareth-morgan.mp3" },
-      { id: "oeil-de-lune", titre: "Œil de lune", style: "Rap conscient", lieu: "Lieu à fournir", fichier: "/audio/oeil-de-lune.mp3" },
+      { id: "loowblock", titre: "Loowblock", style: "Rap hardcore", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/loowblock.mp3" },
+      { id: "la-mue", titre: "La Mue", style: "Rap introspectif", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/la-mue.mp3" },
+      { id: "marche-biface", titre: "Marché biface", style: "Rap souverain", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/marche-biface.mp3" },
+      { id: "gareth-morgan", titre: "Gareth Morgan", style: "Trap (rap brut)", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/gareth-morgan.mp3" },
+      { id: "oeil-de-lune", titre: "Œil de lune", style: "Rap conscient", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/oeil-de-lune.mp3" },
     ] as Extrait[],
   },
 
