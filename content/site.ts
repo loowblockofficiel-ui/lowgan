@@ -116,7 +116,7 @@ export const site = {
       "Ellsworth, pour Ellsworth Raymond Johnson, dit Bumpy Johnson.",
     ],
     stylesTitre: "Styles",
-    styles: ["Rap hardcore", "Rap introspectif", "Rap mélancolique", "Rap conscient", "Trap brute", "Rap souverain", "Drill"],
+    styles: ["Rap hardcore", "Rap introspectif", "Rap mélancolique", "Rap conscient", "Trap brut", "Rap souverain", "Drill"],
     photo: { src: "/photos/parcours", alt: "Lowgan Ellsworth en tenue jaune brodée, assis à la portière d'un véhicule noir, cagoule noire et lunettes dorées", couleur: true } as Photo,
   },
 
