@@ -105,6 +105,10 @@ Passe ce contrôle et donne le résultat au fondateur, point par point. Il ne co
 - La page est construite par le fondateur avec Claude Code : le fondateur ne code pas lui-même et fournit les contenus (sons, photos, logo provisoire, liens, contacts).
 - Risque accepté : la porte d'entrée chez Get Africa reste à confirmer ; le fondateur surveillera qu'avant l'envoi du lien il a au moins 5 comptes réels listés (nom + canal), dont feuneu_ et SpongeProductions.
 
+- Sélection audio : 5 sons sur la page (choix du fondateur, au lieu de 3 ou 4) : Loowblock, La Mue, Marché biface, Garrett Morgan, Œil de lune, tous enregistrés au Hustler Fabrik Studio, Lomé. Chaque son a une cover graphique (public/covers) et un bouton « Lire le texte » (paroles corrigées dans content/paroles.ts).
+- Paroles : « Voldra » reste dans les paroles affichées de Loowblock (choix du fondateur). La note « David Icke » d'Œil de lune n'est pas affichée.
+- Diffusion : la page n'est envoyée qu'à quelques contacts de Get Africa ; elle ne sera pas indexée par les moteurs de recherche (noindex, sans sitemap), à mettre en place à l'étape 3.
+
 ## Informations pratiques (à utiliser telles quelles)
 - Numéro WhatsApp du bouton : +22899087474
 - Email de contact : Loowblock.officiel@gmail.com
