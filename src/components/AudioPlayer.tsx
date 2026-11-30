@@ -6,6 +6,7 @@ import { site } from "@content/site";
 import { paroles } from "@content/paroles";
 import Paroles from "./Paroles";
 import { fichier } from "@/lib/liens";
+import { compterEvenement } from "@/lib/mesure";
 
 function IconeLecture() {
   return (
@@ -84,6 +85,7 @@ export default function AudioPlayer() {
     }
     a.pause();
     a.src = fichier(src);
+    compterEvenement(`ecoute-${id}`);
     setEnCours(id);
     setProgression(0);
     void a.play();

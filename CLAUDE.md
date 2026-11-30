@@ -107,7 +107,7 @@ Passe ce contrôle et donne le résultat au fondateur, point par point. Il ne co
 
 - Sélection audio : 5 sons sur la page (choix du fondateur, au lieu de 3 ou 4) : Loowblock, La Mue, Marché biface, Garrett Morgan, Œil de lune, tous enregistrés au Hustler Fabrik Studio, Lomé. Chaque son a une cover graphique (public/covers) et un bouton « Lire le texte » (paroles corrigées dans content/paroles.ts).
 - Paroles : « Voldra » reste dans les paroles affichées de Loowblock (choix du fondateur). La note « David Icke » d'Œil de lune n'est pas affichée.
-- Diffusion : la page n'est envoyée qu'à quelques contacts de Get Africa ; elle ne sera pas indexée par les moteurs de recherche (noindex, sans sitemap), à mettre en place à l'étape 3.
+- Diffusion : la page n'est envoyée qu'à quelques contacts de Get Africa ; elle n'est pas indexée par les moteurs de recherche (balise noindex, sans sitemap ; robots.txt ouvert pour l'aperçu WhatsApp). Le contrôle « Trouvable » des Règles M² est remplacé par ce choix.
 
 - Publication : les corrections et ajouts demandés par le fondateur sont publiés directement sur main, sans lui redemander « publie » (consigne du fondateur, 30/11/2026). Restent soumis à son accord : le branchement du nom de domaine et l'annonce du site (Règles M²).
 
@@ -240,7 +240,7 @@ Besoin du fondateur : accord écrit, alertes du site reçues par lui.
 - `npm install` : installe les dépendances.
 - `npm run dev` : serveur local.
 - `npm run lint` : vérifie le code (vérification TypeScript, `tsc --noEmit`).
-- `npm test` : lance les tests (liens non vides, contenu présent). Ajouté à l'étape 3.
+- `npm test` : vérifie le contenu (scripts/verifier-contenu.ts) : liens non vides, fichiers présents, aucun « à fournir ». Lancé avant chaque publication.
 - `npm run build` : génère le site statique dans `out/`.
 
 ## Sécurité

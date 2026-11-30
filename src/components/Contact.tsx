@@ -1,5 +1,8 @@
+"use client";
+
 import { site } from "@content/site";
 import { rempli } from "@/lib/liens";
+import { compterEvenement } from "@/lib/mesure";
 import ContactButtons from "./ContactButtons";
 import Photo from "./Photo";
 
@@ -23,14 +26,14 @@ export default function Contact() {
           <ul className="reseaux">
             {rempli(liens.instagram) && (
               <li>
-                <a href={liens.instagram} target="_blank" rel="noopener noreferrer">
+                <a href={liens.instagram} target="_blank" rel="noopener noreferrer" onClick={() => compterEvenement("clic-instagram")}>
                   {contactSection.instagramLibelle}
                 </a>
               </li>
             )}
-            {clips.map((c) => (
+            {clips.map((c, i) => (
               <li key={c.url}>
-                <a href={c.url} target="_blank" rel="noopener noreferrer">
+                <a href={c.url} target="_blank" rel="noopener noreferrer" onClick={() => compterEvenement(`clic-youtube-${i + 1}`)}>
                   {c.titre}
                 </a>
               </li>

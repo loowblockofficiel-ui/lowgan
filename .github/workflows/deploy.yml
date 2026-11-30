@@ -25,11 +25,13 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm install
+      - run: npm test
       - run: npm run lint
       - run: npm run build
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           SITE_VERSION: ${{ github.run_number }}
+          NEXT_PUBLIC_ANALYTICS_ID: ${{ vars.NEXT_PUBLIC_ANALYTICS_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

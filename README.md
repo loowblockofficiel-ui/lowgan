@@ -19,6 +19,18 @@ Tout est dans **`content/site.ts`**. Rien d'autre à toucher.
 - Photos : envoyer le JPG à Claude Code, qui le prépare en deux tailles légères (`nom-640.webp` et `nom-1080.webp` dans `public/photos/`) et écrit `"/photos/nom"` dans le champ `src`.
 - Sons : déposer le MP3 dans `public/audio/`, puis écrire son chemin dans le champ `fichier` de l'extrait.
 
+## Avant chaque publication : la vérification du contenu
+`npm test` vérifie `content/site.ts` : liens Instagram et YouTube remplis, sons, covers et photos présents, plus aucun « à fournir ». Si quelque chose manque, la publication s'arrête et l'onglet **Actions** dit quoi corriger.
+
+## Compteur de visites (GoatCounter)
+- Sans cookie et sans donnée personnelle : aucun bandeau de consentement n'est nécessaire.
+- Compte : visites, écoutes de chaque son (`ecoute-…`), clics WhatsApp, email, Instagram et YouTube (`clic-…`).
+- Lecture des chiffres : https://CODE.goatcounter.com (CODE = le nom choisi à la création du compte).
+- Réglage : dans GitHub, **Settings → Secrets and variables → Actions → onglet Variables**, variable `NEXT_PUBLIC_ANALYTICS_ID` = CODE. Ce n'est pas un secret. Sans cette variable, rien n'est compté.
+
+## Discrétion
+La page est marquée « ne pas indexer » : Google et les autres moteurs ne l'affichent pas. Elle n'a pas de plan du site (sitemap). Le fichier robots.txt laisse passer les robots, pour que WhatsApp puisse afficher l'aperçu du lien.
+
 ## Publier une nouvelle version
 Chaque envoi sur la branche `main` publie le site automatiquement (2 à 3 minutes).
 Suivi : onglet **Actions** du dépôt. Le numéro de version, en bas de la page, augmente à chaque publication.

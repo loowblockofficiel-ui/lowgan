@@ -48,8 +48,13 @@ export const site = {
     ],
   },
 
-  // ---------- Page (titre de l'onglet et description) ----------
+  // ---------- Adresse du site (sans / à la fin) : à changer quand le domaine sera branché ----------
+  url: "https://loowblockofficiel-ui.github.io/lowgan",
+
+  // ---------- Page (titre de l'onglet, description, aperçu WhatsApp) ----------
   meta: {
+    imagePartage: "/og-image.jpg",
+    imagePartageAlt: "Lowgan Ellsworth, rappeur indépendant à Lomé",
     titre: "Lowgan Ellsworth · Rappeur indépendant, Lomé",
     description:
       "Lowgan Ellsworth, rappeur indépendant basé à Lomé. Écoutez les extraits, puis dites-moi ce que vous en pensez.",
