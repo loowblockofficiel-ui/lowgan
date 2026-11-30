@@ -228,7 +228,8 @@ J'suis à 3 000 km de la Steppe`,
   "oeil-de-lune": `# Intro
 Ce monde, c'est nous qui l'érigeons
 On fabrique nos propres prisons
-Brique par brique, sans question
+
+On fabrique nos propres prisons
 Dans 100 ans, on criera libération
 
 # Couplet
