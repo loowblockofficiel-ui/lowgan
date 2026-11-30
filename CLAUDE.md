@@ -121,6 +121,8 @@ Passe ce contrôle et donne le résultat au fondateur, point par point. Il ne co
 
 - Alertes du site (surveillance, échecs de publication) : le fondateur n'en veut pas (30/11/2026), le site étant très simple. Une publication ratée laisse en ligne la version précédente. Le renouvellement du domaine se gère chez Namecheap.
 
+- Orthographe : la structure s'écrit « Guett Africa » (compte Instagram @guettafrica). Les premiers messages envoyés disaient « Get Africa » ; le fondateur ne les renvoie pas. Utiliser « Guett Africa » dans tous les nouveaux messages. Contacts : contact@gafrica.co (email déjà envoyé), DM @guettafrica, feuneu_, SpongeProductions, merlo67_off (manager @guettafrica). Liens personnels : ?de=getafrica, ?de=feuneu, ?de=sponge, ?de=merlo.
+
 ## Informations pratiques (à utiliser telles quelles)
 - Numéro WhatsApp du bouton : +22899087474
 - Email de contact : Loowblock.officiel@gmail.com
