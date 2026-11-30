@@ -148,7 +148,6 @@ export const site = {
 
   // ---------- Mentions diverses ----------
   photoAFournir: "Photo à fournir",
-  version: "Version",
 };
 
 export type Site = typeof site;

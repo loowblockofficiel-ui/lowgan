@@ -49,7 +49,7 @@ La page est marquée « ne pas indexer » : Google et les autres moteurs ne l'af
 
 ## Publier une nouvelle version
 Chaque envoi sur la branche `main` publie le site automatiquement (2 à 3 minutes).
-Suivi : onglet **Actions** du dépôt. Le numéro de version, en bas de la page, augmente à chaque publication.
+Suivi : onglet **Actions** du dépôt. Le numéro de version augmente à chaque publication ; il n'est pas affiché, mais se lit dans le code de la page (attribut `data-version` du pied de page).
 
 ## Revenir à la version précédente
 Sur GitHub : onglet **Actions** → choisir l'ancienne publication réussie → **Re-run all jobs**.
