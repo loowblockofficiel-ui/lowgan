@@ -82,11 +82,15 @@ export default function AudioPlayer() {
                   aria-label={`${lecture ? boutons.pause : boutons.lecture} : ${e.titre}`}
                   aria-pressed={lecture}
                 >
-                  {lecture ? <IconePause /> : <IconeLecture />}
+                  {e.cover && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="piste__cover" src={fichier(e.cover)} alt="" width={72} height={72} loading="lazy" decoding="async" />
+                  )}
+                  <span className="piste__icone">{lecture ? <IconePause /> : <IconeLecture />}</span>
                 </button>
               ) : (
                 <span className="piste__bouton piste__bouton--vide" aria-hidden="true">
-                  <IconeLecture />
+                  <span className="piste__icone"><IconeLecture /></span>
                 </span>
               )}
               <div className="piste__infos">

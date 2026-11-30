@@ -19,6 +19,8 @@ export type Extrait = {
   lieu: string;
   /** Chemin du MP3 dans public/audio, ex. "/audio/extrait-1.mp3". null = son à fournir. */
   fichier: string | null;
+  /** Cover carrée dans public/covers, ex. "/covers/la-mue.webp". null = pas de cover. */
+  cover: string | null;
 };
 
 export const site = {
@@ -74,11 +76,11 @@ export const site = {
     titre: "Les extraits",
     intro: "Des extraits prêts, à écouter maintenant. Le reste est en cours de tri et de mixage.",
     liste: [
-      { id: "loowblock", titre: "Loowblock", style: "Rap hardcore", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/loowblock.mp3" },
-      { id: "la-mue", titre: "La Mue", style: "Rap introspectif", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/la-mue.mp3" },
-      { id: "marche-biface", titre: "Marché biface", style: "Rap souverain", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/marche-biface.mp3" },
-      { id: "gareth-morgan", titre: "Garrett Morgan", style: "Trap (rap brut)", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/gareth-morgan.mp3" },
-      { id: "oeil-de-lune", titre: "Œil de lune", style: "Rap conscient", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/oeil-de-lune.mp3" },
+      { id: "loowblock", titre: "Loowblock", style: "Rap hardcore", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/loowblock.mp3", cover: "/covers/loowblock.webp" },
+      { id: "la-mue", titre: "La Mue", style: "Rap introspectif", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/la-mue.mp3", cover: "/covers/la-mue.webp" },
+      { id: "marche-biface", titre: "Marché biface", style: "Rap souverain", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/marche-biface.mp3", cover: "/covers/marche-biface.webp" },
+      { id: "gareth-morgan", titre: "Garrett Morgan", style: "Trap (rap brut)", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/gareth-morgan.mp3", cover: "/covers/garrett-morgan.webp" },
+      { id: "oeil-de-lune", titre: "Œil de lune", style: "Rap conscient", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/oeil-de-lune.mp3", cover: "/covers/oeil-de-lune.webp" },
     ] as Extrait[],
   },
 
