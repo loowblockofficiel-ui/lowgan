@@ -32,6 +32,7 @@ Le fondateur a choisi de ne pas compter les visites. Le code est en place mais n
 ## Animations
 - Bibliothèque unique : GSAP avec ScrollTrigger (paquet npm `gsap`), chargée après l'affichage de la page (src/lib/animations.ts).
 - Apparition des sections au défilement (attribut `data-apparition`), barre de progression et onde sonore du lecteur (src/components/AudioPlayer.tsx, sans bibliothèque).
+- Moment immersif sur l'accueil : la photo plein écran passe de l'ombre à la lumière et se rapproche pendant qu'on descend (src/lib/animations.ts, attribut `data-immersion`).
 - Tout est coupé si l'appareil demande moins de mouvement (réglage « réduire les animations »).
 
 ## Discrétion
