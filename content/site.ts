@@ -63,6 +63,8 @@ export const site = {
     lecture: "Lire",
     pause: "Pause",
     sonAFournir: "Son à fournir",
+    lireTexte: "Lire le texte",
+    fermerTexte: "Fermer le texte",
   },
 
   // ---------- 1. Accueil ----------

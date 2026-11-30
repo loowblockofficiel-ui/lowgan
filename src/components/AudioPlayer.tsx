@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@content/site";
+import { paroles } from "@content/paroles";
+import Paroles from "./Paroles";
 import { fichier } from "@/lib/liens";
 
 function IconeLecture() {
@@ -28,6 +30,7 @@ export default function AudioPlayer() {
   const [enCours, setEnCours] = useState<string | null>(null);
   const [joue, setJoue] = useState(false);
   const [progression, setProgression] = useState(0);
+  const [texteOuvert, setTexteOuvert] = useState<string | null>(null);
 
   useEffect(() => {
     const a = new Audio();
@@ -103,6 +106,20 @@ export default function AudioPlayer() {
                   <span style={{ width: `${actif ? progression * 100 : 0}%` }} />
                 </span>
               </div>
+              {paroles[e.id] && (
+                <button
+                  type="button"
+                  className="piste__texte"
+                  aria-expanded={texteOuvert === e.id}
+                  aria-controls={`paroles-${e.id}`}
+                  onClick={() => setTexteOuvert(texteOuvert === e.id ? null : e.id)}
+                >
+                  {texteOuvert === e.id ? boutons.fermerTexte : boutons.lireTexte}
+                </button>
+              )}
+              {paroles[e.id] && texteOuvert === e.id && (
+                <Paroles id={`paroles-${e.id}`} titre={e.titre} texte={paroles[e.id]} />
+              )}
             </li>
           );
         })}

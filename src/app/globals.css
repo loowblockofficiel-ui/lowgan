@@ -212,6 +212,7 @@ h1.logo {
 }
 .piste {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   align-items: center;
   padding: 1.25rem 0;
@@ -289,6 +290,49 @@ h1.logo {
   background: var(--or);
 }
 
+.piste__texte {
+  flex: none;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--cendre);
+  border-radius: 0;
+  background: transparent;
+  color: var(--blanc);
+  font-family: var(--police-texte), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.piste__texte:hover,
+.piste__texte[aria-expanded="true"] {
+  border-color: var(--or);
+  color: var(--or);
+}
+.paroles {
+  flex-basis: 100%;
+  background: var(--graphite);
+  padding: 1.5rem;
+  border-left: 2px solid var(--or);
+}
+.paroles__bloc + .paroles__bloc {
+  margin-top: 1.5rem;
+}
+.paroles__partie {
+  margin: 0 0 0.5rem;
+  color: var(--or);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.paroles__vers {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
 /* ---------- Styles ---------- */
 .styles {
   list-style: none;
@@ -347,5 +391,19 @@ h1.logo {
   }
   h1.logo {
     font-size: clamp(4rem, 8vw, 8rem);
+  }
+}
+
+/* ---------- Téléphone : le bouton « Lire le texte » passe sous le titre ---------- */
+@media (max-width: 599px) {
+  .piste {
+    row-gap: 0.5rem;
+  }
+  .piste__infos {
+    flex-basis: calc(100% - 72px - 1rem);
+  }
+  .piste__texte {
+    margin-left: calc(72px + 1rem);
+    min-height: 44px;
   }
 }
