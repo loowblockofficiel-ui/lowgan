@@ -211,7 +211,7 @@ J'me suis réveillé vivant
 Moi j'tétais les seins d'ma mère
 J'ai pas connu le biberon
 Gros, c'est épuisant
-Trop d'traîtres à l'horizon
+Trop de traîtres à l'horizon
 J'arrive en mode magma
 Comme une tempête d'avalanche
 RDB JDB, c'est le code
