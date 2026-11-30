@@ -8,6 +8,19 @@
 
 const code = process.env.NEXT_PUBLIC_ANALYTICS_ID ?? "";
 
+// Ne pas compter l'artiste lui-même : ouvrir une fois https://lowganellsworth.africa/?moi=1
+// sur chaque appareil (téléphone, ordinateur). Pour être de nouveau compté : ?moi=0
+function cestMoi(): boolean {
+  try {
+    const moi = new URLSearchParams(window.location.search).get("moi");
+    if (moi === "1") window.localStorage.setItem("pas-compte", "1");
+    if (moi === "0") window.localStorage.removeItem("pas-compte");
+    return window.localStorage.getItem("pas-compte") === "1";
+  } catch {
+    return false;
+  }
+}
+
 /** Le mot du lien personnel (?de=…), limité à des lettres, chiffres et tirets. */
 function source(): string {
   if (typeof window === "undefined") return "";
@@ -16,7 +29,7 @@ function source(): string {
 }
 
 function envoyer(chemin: string, titre: string, evenement: boolean): void {
-  if (!code || typeof window === "undefined") return;
+  if (!code || typeof window === "undefined" || cestMoi()) return;
   const params = new URLSearchParams({
     p: chemin,
     t: titre,
