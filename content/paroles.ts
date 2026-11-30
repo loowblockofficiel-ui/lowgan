@@ -200,7 +200,12 @@ Car nos plus grandes richesses s'trouvent dans les couleurs de l'Éthiopie
 À la vie, à la danse, à la sagesse
 (Céleste)`,
 
-  "garrett-morgan": `# Couplet
+  "garrett-morgan": `# Intro
+Kamasien Lomésien, liberté, on s'est battus en vain
+Kimbo ne meurt jamais
+Libérez mon peuple
+
+# Couplet
 Un jour en +
 J'me suis réveillé vivant
 Moi j'tétais les seins d'ma mère
