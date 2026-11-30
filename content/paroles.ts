@@ -61,6 +61,12 @@ J'représente ma zone 10, fondateur d'M7C
 Comme Ateyaba j'ai struc tel génie
 Ou si j'en suis là, peut-être grâce à Béni...
 
+# Pont (2X)
+(Loow) Loowblock
+Recherché, donc j'ai dû quitter le bloc
+Pour plumer leur sort, j'ai dû égorger le coq
+Et le marabout, marabout a fait le job
+
 # Refrain (2X)
 On s'en bat les yeukou de vos guerres
 J'raconte ma vérité, j'suis pas là pour plaire
