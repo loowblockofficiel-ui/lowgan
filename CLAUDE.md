@@ -119,6 +119,8 @@ Passe ce contrôle et donne le résultat au fondateur, point par point. Il ne co
 
 - Site animé du début à la fin (demande du fondateur, 30/11/2026) : navigation en bas de l'écran, mini-lecteur collant, fil de lecture, titres révélés, cascade, photos dévoilées, filets du coffre-fort, matrice animée d'Œil de lune. Liste ajoutée à charte.md (section Animation). Ordinateur : accueil en deux colonnes (nom à gauche, photo à droite) et sections en deux colonnes.
 
+- Alertes du site (surveillance, échecs de publication) : le fondateur n'en veut pas (30/11/2026), le site étant très simple. Une publication ratée laisse en ligne la version précédente. Le renouvellement du domaine se gère chez Namecheap.
+
 ## Informations pratiques (à utiliser telles quelles)
 - Numéro WhatsApp du bouton : +22899087474
 - Email de contact : Loowblock.officiel@gmail.com
