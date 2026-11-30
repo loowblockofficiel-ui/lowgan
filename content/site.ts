@@ -74,9 +74,11 @@ export const site = {
     titre: "Les extraits",
     intro: "Des extraits prêts, à écouter maintenant. Le reste est en cours de tri et de mixage.",
     liste: [
-      { id: "extrait-1", titre: "Titre à fournir", style: "Style à fournir", lieu: "Lieu à fournir", fichier: null },
-      { id: "extrait-2", titre: "Titre à fournir", style: "Style à fournir", lieu: "Lieu à fournir", fichier: null },
-      { id: "extrait-3", titre: "Titre à fournir", style: "Style à fournir", lieu: "Lieu à fournir", fichier: null },
+      { id: "loowblock", titre: "Loowblock", style: "Rap hardcore", lieu: "Lieu à fournir", fichier: "/audio/loowblock.mp3" },
+      { id: "la-mue", titre: "La Mue", style: "Rap introspectif", lieu: "Lieu à fournir", fichier: "/audio/la-mue.mp3" },
+      { id: "oeil-de-lune", titre: "Œil de lune", style: "Rap conscient", lieu: "Lieu à fournir", fichier: "/audio/oeil-de-lune.mp3" },
+      { id: "gareth-morgan", titre: "Gareth Morgan", style: "Trap (rap brut)", lieu: "Lieu à fournir", fichier: "/audio/gareth-morgan.mp3" },
+      { id: "marche-biface", titre: "Marché biface", style: "Rap souverain", lieu: "Lieu à fournir", fichier: "/audio/marche-biface.mp3" },
     ] as Extrait[],
   },
 
