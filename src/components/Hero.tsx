@@ -6,7 +6,7 @@ export default function Hero() {
   const { accueil } = site;
   return (
     <section className="accueil" id="accueil" aria-label={site.nom}>
-      <Photo photo={accueil.photo} className="accueil__photo" prioritaire />
+      <Photo photo={accueil.photo} className="accueil__photo" prioritaire tailles="(min-width: 900px) 50vw, 100vw" />
       <div className="accueil__texte">
         <h1 className="logo">{site.nom}</h1>
         <p className="accueil__metier">

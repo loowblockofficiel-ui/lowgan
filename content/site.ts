@@ -6,7 +6,7 @@
 // =====================================================================
 
 export type Photo = {
-  /** Chemin du fichier dans public/photos, ex. "/photos/portrait.jpg". null = emplacement « PHOTO À FOURNIR ». */
+  /** Nom de la photo préparée dans public/photos, sans la fin, ex. "/photos/accueil" (fichiers accueil-640.webp et accueil-1080.webp). null = emplacement « PHOTO À FOURNIR ». */
   src: string | null;
   /** Description de la photo pour les personnes qui ne la voient pas. */
   alt: string;
@@ -66,7 +66,7 @@ export const site = {
   // ---------- 1. Accueil ----------
   accueil: {
     accroche: "Écoutez, puis dites-moi ce que vous en pensez.",
-    photo: { src: null, alt: "Portrait de Lowgan Ellsworth, de face, regard direct" } as Photo,
+    photo: { src: "/photos/accueil", alt: "Lowgan Ellsworth, capuche noire rabattue sur les yeux, au soleil dans une voiture" } as Photo,
   },
 
   // ---------- 2. Sélection audio ----------
@@ -103,7 +103,7 @@ export const site = {
     ],
     stylesTitre: "Styles",
     styles: ["Style 1 à fournir", "Style 2 à fournir", "Style 3 à fournir", "Style 4 à fournir", "Style 5 à fournir", "Style 6 à fournir"],
-    photo: { src: null, alt: "Lowgan Ellsworth dans une rue de Lomé, à la tombée de la nuit" } as Photo,
+    photo: { src: "/photos/parcours", alt: "Lowgan Ellsworth en tenue jaune brodée, assis à la portière d'un véhicule noir, devant un vieux mur" } as Photo,
   },
 
   // ---------- 5. Contact ----------
@@ -112,7 +112,7 @@ export const site = {
     texte: "Vous cherchez un artiste ? Écrivez-moi directement.",
     reseauxTitre: "Ailleurs",
     instagramLibelle: "Instagram",
-    photo: { src: null, alt: "Lowgan Ellsworth en studio, casque autour du cou" } as Photo,
+    photo: { src: "/photos/contact", alt: "Lowgan Ellsworth, la main tendue devant le visage" } as Photo,
   },
 
   // ---------- Mentions diverses ----------

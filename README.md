@@ -16,7 +16,7 @@ Aucun mot de passe ne doit être écrit ici.
 ## Modifier un texte, un lien, un numéro
 Tout est dans **`content/site.ts`**. Rien d'autre à toucher.
 - Un champ vide (`""`) ou `null` n'est pas affiché.
-- Photos : déposer le JPG dans `public/photos/`, puis écrire son chemin (ex. `"/photos/portrait.jpg"`) dans le champ `src`.
+- Photos : envoyer le JPG à Claude Code, qui le prépare en deux tailles légères (`nom-640.webp` et `nom-1080.webp` dans `public/photos/`) et écrit `"/photos/nom"` dans le champ `src`.
 - Sons : déposer le MP3 dans `public/audio/`, puis écrire son chemin dans le champ `fichier` de l'extrait.
 
 ## Publier une nouvelle version
