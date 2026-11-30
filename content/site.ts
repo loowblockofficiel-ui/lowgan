@@ -77,7 +77,7 @@ export const site = {
       { id: "loowblock", titre: "Loowblock", style: "Rap hardcore", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/loowblock.mp3" },
       { id: "la-mue", titre: "La Mue", style: "Rap introspectif", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/la-mue.mp3" },
       { id: "marche-biface", titre: "Marché biface", style: "Rap souverain", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/marche-biface.mp3" },
-      { id: "gareth-morgan", titre: "Gareth Morgan", style: "Trap (rap brut)", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/gareth-morgan.mp3" },
+      { id: "gareth-morgan", titre: "Garrett Morgan", style: "Trap (rap brut)", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/gareth-morgan.mp3" },
       { id: "oeil-de-lune", titre: "Œil de lune", style: "Rap conscient", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/oeil-de-lune.mp3" },
     ] as Extrait[],
   },
