@@ -1,6 +1,7 @@
 // Paroles affichées sous chaque son (bouton « Lire le texte »).
 // Version corrigée validée par l'artiste. Une ligne = une ligne rappée.
 // Les titres de parties (Couplet, Refrain…) commencent par "#".
+// Une ligne "@matrice" seule (entourée de lignes vides) affiche le séparateur « matrice ».
 
 export const paroles: Record<string, string> = {
   "loowblock": `# Intro
@@ -247,6 +248,8 @@ Madara l'avait prédit : bienvenue dans les Arcanes infinis
 Et si le soleil ainsi qu'la lune
 N'était pas juste une mise en garde
 Et un jour tu t'en rappelleras, que la lumière est l'ennemi du regard
+
+@matrice
 
 # Couplet
 Sous les masques d'écailles

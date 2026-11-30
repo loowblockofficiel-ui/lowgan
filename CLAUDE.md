@@ -111,6 +111,8 @@ Passe ce contrôle et donne le résultat au fondateur, point par point. Il ne co
 
 - Publication : les corrections et ajouts demandés par le fondateur sont publiés directement sur main, sans lui redemander « publie » (consigne du fondateur, 30/11/2026). Restent soumis à son accord : le branchement du nom de domaine et l'annonce du site (Règles M²).
 
+- Œil de lune : séparateur fixe « matrice » dans les paroles (aucun mouvement). Idée du fondateur à rediscuter à l'étape des animations : un effet « matrice » court, joué une fois à l'ouverture des paroles, coupé si l'appareil demande moins de mouvement (demande une modification de la charte).
+
 ## Informations pratiques (à utiliser telles quelles)
 - Numéro WhatsApp du bouton : +22899087474
 - Email de contact : Loowblock.officiel@gmail.com

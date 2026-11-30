@@ -319,6 +319,15 @@ h1.logo {
 .paroles__bloc + .paroles__bloc {
   margin-top: 1.5rem;
 }
+.matrice {
+  margin: 2rem 0;
+  display: flex;
+  justify-content: center;
+}
+.matrice svg {
+  max-width: 100%;
+  height: auto;
+}
 .paroles__partie {
   margin: 0 0 0.5rem;
   color: var(--or);
