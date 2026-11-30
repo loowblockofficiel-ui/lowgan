@@ -99,8 +99,9 @@ export const site = {
   parcours: {
     titre: "Parcours",
     paragraphes: [
-      "Rappeur indépendant basé à Lomé, avec des passages à Cotonou.",
-      "Texte du parcours à fournir.",
+      "Parti du continent à 6 ans, revenu à 22. Aujourd'hui basé à Lomé, à Adidogomé, avec des passages à Cotonou.",
+      "Rappeur indépendant. J'écris sur ce que j'ai vécu : la rue, l'exil, le retour, et une Afrique qui se tient debout.",
+      "Plus de 60 sons enregistrés.",
     ],
     origineTitre: "Le nom",
     origine: [
@@ -108,7 +109,7 @@ export const site = {
       "Ellsworth, pour Ellsworth Raymond Johnson, dit Bumpy Johnson.",
     ],
     stylesTitre: "Styles",
-    styles: ["Style 1 à fournir", "Style 2 à fournir", "Style 3 à fournir", "Style 4 à fournir", "Style 5 à fournir", "Style 6 à fournir"],
+    styles: ["Rap hardcore", "Rap introspectif", "Rap conscient", "Trap", "Rap souverain", "Drill"],
     photo: { src: "/photos/parcours", alt: "Lowgan Ellsworth en tenue jaune brodée, assis à la portière d'un véhicule noir, devant un vieux mur" } as Photo,
   },
 
