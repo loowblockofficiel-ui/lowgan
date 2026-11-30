@@ -116,7 +116,7 @@ export const site = {
     texte: "Un coffre-fort de plus de 60 sons enregistrés. On le parcourt ensemble après un premier échange.",
     statut: "En cours de tri et de mixage. Rien n'est publié ici.",
     confidentialite:
-      "Le dossier est partagé à la main, après un échange, et reste confidentiel. Vos coordonnées servent uniquement à vous répondre. Elles ne sont ni revendues ni partagées.",
+      "Le dossier complet vous est envoyé personnellement, après un premier échange. Il reste confidentiel. Vos coordonnées servent uniquement à vous répondre. Elles ne sont ni revendues ni partagées.",
   },
 
   // ---------- 4. Parcours et styles ----------
