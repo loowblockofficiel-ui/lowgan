@@ -1,0 +1,327 @@
+/* Couleurs et polices : reprises de charte.md, définies ici une seule fois. */
+:root {
+  --noir: #080808;
+  --graphite: #121212;
+  --or: #d4af37;
+  --or-clair: #e2c35c;
+  --blanc: #ede8dc;
+  --cendre: #8a8a85;
+  --colonne: 40rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--noir);
+  color: var(--blanc);
+  font-family: var(--police-texte), system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 3px;
+}
+
+.or {
+  color: var(--or);
+}
+
+/* ---------- Logo provisoire : le nom en Anton ---------- */
+.logo {
+  font-family: var(--police-titre), Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  margin: 0;
+  color: var(--blanc);
+}
+h1.logo {
+  font-size: clamp(3.5rem, 17vw, 9rem);
+  padding-bottom: 0.25em;
+  border-bottom: 2px solid var(--or);
+  display: inline-block;
+}
+.logo--petit {
+  font-size: 1.5rem;
+}
+
+/* ---------- Titres ---------- */
+.titre,
+.sous-titre {
+  font-family: var(--police-titre), Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0 0 1.5rem;
+}
+.titre {
+  font-size: clamp(2.75rem, 11vw, 5rem);
+}
+.sous-titre {
+  font-size: 1.75rem;
+  margin-top: 3rem;
+  color: var(--or);
+}
+
+.texte,
+.intro {
+  max-width: 36rem;
+  margin: 0 0 1rem;
+}
+.secondaire,
+.mention {
+  color: var(--cendre);
+  font-size: 1rem;
+  margin: 1rem 0 0;
+}
+.mention {
+  max-width: 34rem;
+}
+
+/* ---------- Sections empilées, une colonne ---------- */
+.section {
+  padding: 7rem 1.5rem;
+  max-width: calc(var(--colonne) + 3rem);
+  margin: 0 auto;
+}
+.section--graphite {
+  max-width: none;
+  background: var(--graphite);
+  border-top: 1px solid var(--or);
+  border-bottom: 1px solid var(--or);
+}
+.section--graphite > * {
+  max-width: var(--colonne);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Accueil ---------- */
+.accueil {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.accueil__photo {
+  width: 100%;
+  height: 100%;
+  min-height: 45svh;
+  object-fit: cover;
+}
+.accueil__texte {
+  padding: 2.5rem 1.5rem 3.5rem;
+  max-width: calc(var(--colonne) + 3rem);
+  width: 100%;
+  margin: 0 auto;
+}
+.accueil__metier {
+  font-size: 1.25rem;
+  margin: 1.5rem 0 0.25rem;
+}
+.accueil__accroche {
+  margin: 0 0 2rem;
+}
+
+/* ---------- Photos ---------- */
+.photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  filter: grayscale(0.4) contrast(1.1);
+}
+.photo--section {
+  aspect-ratio: 4 / 5;
+  margin: 2.5rem 0;
+}
+.photo--vide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--graphite);
+  border: 1px solid var(--cendre);
+  color: var(--cendre);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 1rem;
+}
+
+/* ---------- Boutons : angles droits, capitales, 52 px ---------- */
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.5rem;
+  border-radius: 0;
+  font-family: var(--police-texte), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.bouton--or {
+  background: var(--or);
+  color: var(--noir);
+  border: 2px solid var(--or);
+}
+.bouton--or:hover {
+  background: var(--or-clair);
+  border-color: var(--or-clair);
+}
+.bouton--contour {
+  border: 2px solid var(--blanc);
+  color: var(--blanc);
+}
+.bouton--contour:hover {
+  border-color: var(--or);
+  color: var(--or);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bouton {
+    transition: none;
+  }
+}
+
+/* ---------- Lecteur audio ---------- */
+.lecteur {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  border-top: 1px solid var(--graphite);
+}
+.piste {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--graphite);
+}
+.piste__bouton {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--or);
+  border-radius: 0;
+  background: transparent;
+  color: var(--or);
+  cursor: pointer;
+}
+.piste--active .piste__bouton {
+  background: var(--or);
+  color: var(--noir);
+}
+.piste__bouton--vide {
+  border-color: var(--cendre);
+  color: var(--cendre);
+  cursor: default;
+}
+.piste__infos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.piste__titre {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.piste__details {
+  color: var(--cendre);
+  font-size: 1rem;
+}
+.piste__barre {
+  display: block;
+  height: 2px;
+  margin-top: 0.75rem;
+  background: var(--graphite);
+}
+.piste__barre span {
+  display: block;
+  height: 100%;
+  background: var(--or);
+}
+
+/* ---------- Styles ---------- */
+.styles {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.styles li {
+  border: 1px solid var(--cendre);
+  padding: 0.5rem 0.9rem;
+  font-size: 1rem;
+}
+
+/* ---------- Réseaux ---------- */
+.reseaux {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.reseaux a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration-color: var(--or);
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 3rem 1.5rem;
+  border-top: 1px solid var(--graphite);
+}
+.pied .secondaire {
+  margin: 0;
+}
+
+/* ---------- Écran large : photo à côté du nom ---------- */
+@media (min-width: 900px) {
+  .accueil {
+    grid-template-rows: none;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+  .accueil__photo {
+    min-height: 100svh;
+  }
+  .accueil__texte {
+    padding: 4rem;
+  }
+  h1.logo {
+    font-size: clamp(4rem, 8vw, 8rem);
+  }
+}

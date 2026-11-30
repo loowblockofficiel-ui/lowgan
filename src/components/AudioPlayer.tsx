@@ -1,0 +1,108 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { site } from "@content/site";
+import { fichier } from "@/lib/liens";
+
+function IconeLecture() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M7 4.5v15l12-7.5z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function IconePause() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <rect x="6" y="4.5" width="4" height="15" fill="currentColor" />
+      <rect x="14" y="4.5" width="4" height="15" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** 2. Sélection audio : un seul extrait joue à la fois. */
+export default function AudioPlayer() {
+  const { extraits, boutons } = site;
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const [enCours, setEnCours] = useState<string | null>(null);
+  const [joue, setJoue] = useState(false);
+  const [progression, setProgression] = useState(0);
+
+  useEffect(() => {
+    const a = new Audio();
+    a.preload = "none";
+    const maj = () => setProgression(a.duration ? a.currentTime / a.duration : 0);
+    const fin = () => {
+      setJoue(false);
+      setProgression(0);
+    };
+    a.addEventListener("timeupdate", maj);
+    a.addEventListener("ended", fin);
+    a.addEventListener("pause", () => setJoue(false));
+    a.addEventListener("play", () => setJoue(true));
+    audio.current = a;
+    return () => {
+      a.pause();
+      a.removeEventListener("timeupdate", maj);
+      a.removeEventListener("ended", fin);
+    };
+  }, []);
+
+  function basculer(id: string, src: string) {
+    const a = audio.current;
+    if (!a) return;
+    if (enCours === id) {
+      if (a.paused) void a.play();
+      else a.pause();
+      return;
+    }
+    a.pause();
+    a.src = fichier(src);
+    setEnCours(id);
+    setProgression(0);
+    void a.play();
+  }
+
+  return (
+    <section className="section" id="extraits" aria-labelledby="extraits-titre">
+      <h2 className="titre" id="extraits-titre">{extraits.titre}</h2>
+      <p className="intro">{extraits.intro}</p>
+      <ol className="lecteur">
+        {extraits.liste.map((e) => {
+          const actif = enCours === e.id;
+          const lecture = actif && joue;
+          return (
+            <li key={e.id} className={`piste${actif ? " piste--active" : ""}`}>
+              {e.fichier ? (
+                <button
+                  type="button"
+                  className="piste__bouton"
+                  onClick={() => basculer(e.id, e.fichier as string)}
+                  aria-label={`${lecture ? boutons.pause : boutons.lecture} : ${e.titre}`}
+                  aria-pressed={lecture}
+                >
+                  {lecture ? <IconePause /> : <IconeLecture />}
+                </button>
+              ) : (
+                <span className="piste__bouton piste__bouton--vide" aria-hidden="true">
+                  <IconeLecture />
+                </span>
+              )}
+              <div className="piste__infos">
+                <span className="piste__titre">{e.titre}</span>
+                <span className="piste__details">
+                  {e.style} · {e.lieu}
+                  {!e.fichier && <span className="piste__manque"> · {boutons.sonAFournir}</span>}
+                </span>
+                <span className="piste__barre" aria-hidden="true">
+                  <span style={{ width: `${actif ? progression * 100 : 0}%` }} />
+                </span>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}

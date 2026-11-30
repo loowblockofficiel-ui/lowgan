@@ -1,0 +1,123 @@
+// =====================================================================
+// FICHIER DE CONTENU : le seul fichier à modifier pour changer le site.
+// Textes, numéros, liens, sons, photos : tout est ici.
+// Un champ vide ("") ou null = l'élément n'est pas affiché.
+// Les éléments marqués "À FOURNIR" sont provisoires.
+// =====================================================================
+
+export type Photo = {
+  /** Chemin du fichier dans public/photos, ex. "/photos/portrait.jpg". null = emplacement « PHOTO À FOURNIR ». */
+  src: string | null;
+  /** Description de la photo pour les personnes qui ne la voient pas. */
+  alt: string;
+};
+
+export type Extrait = {
+  id: string;
+  titre: string;
+  style: string;
+  lieu: string;
+  /** Chemin du MP3 dans public/audio, ex. "/audio/extrait-1.mp3". null = son à fournir. */
+  fichier: string | null;
+};
+
+export const site = {
+  // ---------- Identité ----------
+  nom: "Lowgan Ellsworth",
+  lieu: "Lomé, Adidogome",
+  metier: "Rappeur indépendant",
+
+  // ---------- Contacts ----------
+  contact: {
+    whatsappNumero: "22899087474", // sans + ni espaces, pour le lien WhatsApp
+    whatsappAffiche: "+228 99 08 74 74",
+    whatsappMessage: "Bonjour Lowgan, j'ai écouté vos extraits.",
+    email: "loowblock.officiel@gmail.com",
+    emailObjet: "Vos extraits",
+  },
+
+  // ---------- Liens ----------
+  liens: {
+    instagram: "https://www.instagram.com/loowblock?lqvp=d2VtMGJ2eHp3dXV0",
+    youtube: [
+      { titre: "Clip 1", url: "https://youtu.be/c3LDSTQUfWE?si=mkIMk5hVgBiIUSr0" },
+      { titre: "Clip 2", url: "https://youtu.be/Xl-WKQB4V-8?feature=shared" },
+      { titre: "Clip 3", url: "https://youtu.be/uEn0PTvt_Hk?feature=shared" },
+    ],
+  },
+
+  // ---------- Page (titre de l'onglet et description) ----------
+  meta: {
+    titre: "Lowgan Ellsworth · Rappeur indépendant, Lomé",
+    description:
+      "Lowgan Ellsworth, rappeur indépendant basé à Lomé. Écoutez les extraits, puis dites-moi ce que vous en pensez.",
+  },
+
+  // ---------- Boutons (textes) ----------
+  boutons: {
+    ecouter: "Écouter les extraits",
+    whatsapp: "Écrire sur WhatsApp",
+    email: "Écrire par email",
+    lecture: "Lire",
+    pause: "Pause",
+    sonAFournir: "Son à fournir",
+  },
+
+  // ---------- 1. Accueil ----------
+  accueil: {
+    accroche: "Écoutez, puis dites-moi ce que vous en pensez.",
+    photo: { src: null, alt: "Portrait de Lowgan Ellsworth, de face, regard direct" } as Photo,
+  },
+
+  // ---------- 2. Sélection audio ----------
+  extraits: {
+    titre: "Les extraits",
+    intro: "Des extraits prêts, à écouter maintenant. Le reste est en cours de tri et de mixage.",
+    liste: [
+      { id: "extrait-1", titre: "Titre à fournir", style: "Style à fournir", lieu: "Lieu à fournir", fichier: null },
+      { id: "extrait-2", titre: "Titre à fournir", style: "Style à fournir", lieu: "Lieu à fournir", fichier: null },
+      { id: "extrait-3", titre: "Titre à fournir", style: "Style à fournir", lieu: "Lieu à fournir", fichier: null },
+    ] as Extrait[],
+  },
+
+  // ---------- 3. Coffre-fort de sons ----------
+  coffre: {
+    titre: "Le coffre-fort",
+    texte: "Un coffre-fort de plus de 60 sons enregistrés. On le parcourt ensemble après un premier échange.",
+    statut: "En cours de tri et de mixage. Rien n'est publié ici.",
+    confidentialite:
+      "Le dossier est partagé à la main, après un échange, et reste confidentiel. Vos coordonnées servent uniquement à vous répondre. Elles ne sont ni revendues ni partagées.",
+  },
+
+  // ---------- 4. Parcours et styles ----------
+  parcours: {
+    titre: "Parcours",
+    paragraphes: [
+      "Rappeur indépendant basé à Lomé, avec des passages à Cotonou.",
+      "Texte du parcours à fournir.",
+    ],
+    origineTitre: "Le nom",
+    origine: [
+      "Lowgan, pour Logan, avec le « Loow » qui me suit depuis le début.",
+      "Ellsworth, pour Ellsworth Raymond Johnson, dit Bumpy Johnson.",
+    ],
+    stylesTitre: "Styles",
+    styles: ["Style 1 à fournir", "Style 2 à fournir", "Style 3 à fournir", "Style 4 à fournir", "Style 5 à fournir", "Style 6 à fournir"],
+    photo: { src: null, alt: "Lowgan Ellsworth dans une rue de Lomé, à la tombée de la nuit" } as Photo,
+  },
+
+  // ---------- 5. Contact ----------
+  contactSection: {
+    titre: "Contact",
+    texte: "Vous cherchez un artiste ? Écrivez-moi directement.",
+    reseauxTitre: "Ailleurs",
+    instagramLibelle: "Instagram",
+    photo: { src: null, alt: "Lowgan Ellsworth en studio, casque autour du cou" } as Photo,
+  },
+
+  // ---------- Mentions diverses ----------
+  photoAFournir: "Photo à fournir",
+  version: "Version",
+};
+
+export type Site = typeof site;

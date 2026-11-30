@@ -231,8 +231,8 @@ Besoin du fondateur : accord écrit, alertes du site reçues par lui.
 ## Commandes
 - `npm install` : installe les dépendances.
 - `npm run dev` : serveur local.
-- `npm run lint` : vérifie le code.
-- `npm test` : lance les tests (liens non vides, contenu présent).
+- `npm run lint` : vérifie le code (vérification TypeScript, `tsc --noEmit`).
+- `npm test` : lance les tests (liens non vides, contenu présent). Ajouté à l'étape 3.
 - `npm run build` : génère le site statique dans `out/`.
 
 ## Sécurité
