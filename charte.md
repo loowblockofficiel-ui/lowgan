@@ -63,6 +63,17 @@ Moments animés :
 - Barre de progression or sous chaque extrait : elle avance avec la lecture en continu, et le visiteur sait combien il reste.
 - Retour des boutons : léger éclaircissement de l'or en 0,2 s au toucher ou au survol, pour confirmer le geste.
 
+Ajouts décidés par le fondateur le 30/11/2026 (« site animé du début à la fin, simple à parcourir au téléphone ») :
+- Barre de navigation en bas de l'écran (Sons, Coffre, Parcours, Contact) : elle monte quand on quitte l'accueil, et un repère or glisse sous la section où l'on se trouve, pour savoir où l'on est et y aller d'un pouce.
+- Mini-lecteur collant : quand un son joue et qu'on descend, une barre compacte (titre, pause, progression) reste au-dessus de la navigation, pour continuer à écouter en lisant.
+- Fil de lecture de la page : un filet or très fin en haut de l'écran avance avec le défilement, pour savoir où l'on en est.
+- Titres révélés : chaque grand titre en Anton monte d'un trait depuis une ligne invisible quand il arrive à l'écran.
+- Éléments en cascade : sons, paragraphes, styles et boutons apparaissent l'un après l'autre (16 à 24 px, fondu, 0,5 s, décalage 0,08 s).
+- Photos dévoilées : un rideau noir glisse vers le haut et découvre la photo, qui se pose doucement.
+- Filet or du coffre-fort : il se trace de gauche à droite à l'arrivée sur la section.
+- Matrice d'Œil de lune : à l'ouverture des paroles, les colonnes du séparateur tombent en place une seule fois.
+Le moment immersif reste unique : l'accueil cinéma.
+
 Outil : GSAP avec ScrollTrigger (paquet npm « gsap », gratuit).
 - C'est la seule bibliothèque d'animation du site, retenue parce que le moment immersif avance avec le défilement. Le CSS du navigateur reste préférable pour les transitions simples.
 - Avant la première animation, demande au fondateur d'installer le mode d'emploi officiel de GSAP : dans Claude Code, /plugin marketplace add greensock/gsap-skills (ou, dans le terminal du dépôt, npx skills add https://github.com/greensock/gsap-skills). Si ce n'est pas possible, lis la documentation de gsap.com avant d'écrire.

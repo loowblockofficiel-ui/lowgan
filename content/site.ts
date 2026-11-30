@@ -62,6 +62,18 @@ export const site = {
       "Lowgan Ellsworth, rappeur indépendant basé à Lomé. Écoutez les extraits, puis dites-moi ce que vous en pensez.",
   },
 
+  // ---------- Navigation en bas de l'écran ----------
+  navigation: {
+    libelle: "Sections de la page",
+    liens: [
+      { id: "extraits", texte: "Sons" },
+      { id: "coffre", texte: "Coffre" },
+      { id: "parcours", texte: "Parcours" },
+      { id: "contact", texte: "Contact" },
+    ],
+    miniLecteur: "Lecture en cours",
+  },
+
   // ---------- Boutons (textes) ----------
   boutons: {
     ecouter: "Écouter les extraits",
@@ -95,7 +107,7 @@ export const site = {
 
   // ---------- 3. Coffre-fort de sons ----------
   coffre: {
-    titre: "Le coffre-fort",
+    titre: "Le coffre‑fort", // trait d'union insécable : « coffre-fort » ne se coupe pas
     texte: "Un coffre-fort de plus de 60 sons enregistrés. On le parcourt ensemble après un premier échange.",
     statut: "En cours de tri et de mixage. Rien n'est publié ici.",
     confidentialite:

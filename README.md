@@ -33,6 +33,8 @@ Le fondateur a choisi de ne pas compter les visites. Le code est en place mais n
 - Bibliothèque unique : GSAP avec ScrollTrigger (paquet npm `gsap`), chargée après l'affichage de la page (src/lib/animations.ts).
 - Apparition des sections au défilement (attribut `data-apparition`), barre de progression et onde sonore du lecteur (src/components/AudioPlayer.tsx, sans bibliothèque).
 - Moment immersif sur l'accueil : la photo plein écran passe de l'ombre à la lumière et se rapproche pendant qu'on descend (src/lib/animations.ts, attribut `data-immersion`).
+- Navigation en bas de l'écran (src/components/Navigation.tsx), mini-lecteur collant (dans AudioPlayer.tsx), fil de lecture en haut, titres révélés, éléments en cascade (`data-apparition`), photos dévoilées (`data-devoile`), filets du coffre-fort (`data-filet`).
+- Mise en page : une colonne sur téléphone, deux colonnes sur ordinateur (à partir de 1000 px).
 - Tout est coupé si l'appareil demande moins de mouvement (réglage « réduire les animations »).
 
 ## Discrétion

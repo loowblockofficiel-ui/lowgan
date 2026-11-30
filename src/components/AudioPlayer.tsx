@@ -5,6 +5,7 @@ import type { MouseEvent } from "react";
 import { site } from "@content/site";
 import { paroles } from "@content/paroles";
 import Paroles from "./Paroles";
+import Titre from "./Titre";
 import { fichier } from "@/lib/liens";
 import { compterEvenement } from "@/lib/mesure";
 
@@ -32,6 +33,9 @@ export default function AudioPlayer() {
   const [enCours, setEnCours] = useState<string | null>(null);
   const [joue, setJoue] = useState(false);
   const barre = useRef<HTMLSpanElement | null>(null);
+  const barreMini = useRef<HTMLSpanElement | null>(null);
+  const section = useRef<HTMLElement | null>(null);
+  const [sectionVisible, setSectionVisible] = useState(true);
   const onde = useRef<HTMLSpanElement | null>(null);
   const analyse = useRef<{ ctx: AudioContext; analyseur: AnalyserNode } | null>(null);
   const [textesOuverts, setTextesOuverts] = useState<string[]>([]);
@@ -78,6 +82,15 @@ export default function AudioPlayer() {
     };
   }, []);
 
+  // Le mini-lecteur n'apparaît que quand la liste des sons n'est plus à l'écran.
+  useEffect(() => {
+    const el = section.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(([e]) => setSectionVisible(e.isIntersecting), { threshold: 0.05 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   // Pendant la lecture : la barre or avance en continu et l'onde suit le son.
   useEffect(() => {
     const a = audio.current;
@@ -86,7 +99,11 @@ export default function AudioPlayer() {
     const donnees = analyse.current ? new Uint8Array(analyse.current.analyseur.frequencyBinCount) : null;
     let image = 0;
     const tick = () => {
-      if (barre.current && a.duration) barre.current.style.transform = `scaleX(${a.currentTime / a.duration})`;
+      if (a.duration) {
+        const t = `scaleX(${a.currentTime / a.duration})`;
+        if (barre.current) barre.current.style.transform = t;
+        if (barreMini.current) barreMini.current.style.transform = t;
+      }
       if (!mouvementReduit && analyse.current && donnees && onde.current) {
         analyse.current.analyseur.getByteFrequencyData(donnees);
         const barres = onde.current.children;
@@ -138,20 +155,27 @@ export default function AudioPlayer() {
     a.src = fichier(src);
     compterEvenement(`ecoute-${id}`);
     if (barre.current) barre.current.style.transform = "scaleX(0)";
+    if (barreMini.current) barreMini.current.style.transform = "scaleX(0)";
     setEnCours(id);
     void a.play();
   }
 
+  const courant = extraits.liste.find((e) => e.id === enCours) ?? null;
+
   return (
-    <section className="section" id="extraits" aria-labelledby="extraits-titre" data-apparition>
-      <h2 className="titre" id="extraits-titre">{extraits.titre}</h2>
-      <p className="intro">{extraits.intro}</p>
+    <section className="section" id="extraits" aria-labelledby="extraits-titre" ref={section}>
+      <div className="section__grille">
+      <div className="section__tete section__tete--collante">
+        <Titre id="extraits-titre" texte={extraits.titre} />
+        <p className="intro" data-apparition>{extraits.intro}</p>
+      </div>
+      <div className="section__corps">
       <ol className="lecteur">
         {extraits.liste.map((e) => {
           const actif = enCours === e.id;
           const lecture = actif && joue;
           return (
-            <li key={e.id} className={`piste${actif ? " piste--active" : ""}`}>
+            <li key={e.id} className={`piste${actif ? " piste--active" : ""}`} data-apparition>
               {e.fichier ? (
                 <button
                   type="button"
@@ -211,6 +235,34 @@ export default function AudioPlayer() {
           );
         })}
       </ol>
+      </div>
+      </div>
+      {courant && (
+        <div
+          className={`mini${!sectionVisible ? " mini--visible" : ""}`}
+          role="region"
+          aria-label={site.navigation.miniLecteur}
+          aria-hidden={sectionVisible}
+        >
+          {courant.cover && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="mini__cover" src={fichier(courant.cover)} alt="" width={44} height={44} />
+          )}
+          <span className="mini__titre">{courant.titre}</span>
+          <button
+            type="button"
+            className="mini__bouton"
+            tabIndex={sectionVisible ? -1 : 0}
+            onClick={() => courant.fichier && basculer(courant.id, courant.fichier)}
+            aria-label={`${joue ? boutons.pause : boutons.lecture} : ${courant.titre}`}
+          >
+            {joue ? <IconePause /> : <IconeLecture />}
+          </button>
+          <span className="mini__barre" aria-hidden="true">
+            <span ref={barreMini} style={{ transform: "scaleX(0)" }} />
+          </span>
+        </div>
+      )}
     </section>
   );
 }

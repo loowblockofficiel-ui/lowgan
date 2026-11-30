@@ -117,6 +117,8 @@ Passe ce contrôle et donne le résultat au fondateur, point par point. Il ne co
 
 - Moment immersif (choix du fondateur, 30/11/2026) : « accueil cinéma ». La photo d'accueil occupe tout l'écran, reste en place pendant un court défilement (pin ScrollTrigger, +70 %), passe de l'ombre (voile 0,82) à la lumière (0,4) et se rapproche (échelle 1 → 1,12). Le nom et les textes sont lisibles dès le départ. Image fixe si l'appareil demande moins de mouvement ou économise les données. Le « film au défilement » de la charte pourra le remplacer si le fondateur envoie une vidéo.
 
+- Site animé du début à la fin (demande du fondateur, 30/11/2026) : navigation en bas de l'écran, mini-lecteur collant, fil de lecture, titres révélés, cascade, photos dévoilées, filets du coffre-fort, matrice animée d'Œil de lune. Liste ajoutée à charte.md (section Animation). Ordinateur : accueil en deux colonnes (nom à gauche, photo à droite) et sections en deux colonnes.
+
 ## Informations pratiques (à utiliser telles quelles)
 - Numéro WhatsApp du bouton : +22899087474
 - Email de contact : Loowblock.officiel@gmail.com
