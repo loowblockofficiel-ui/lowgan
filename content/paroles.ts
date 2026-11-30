@@ -122,12 +122,11 @@ Apprends d'où tu viens, renoi
 Avant qu'on t'trouve bizarre
 (Céleste)
 J'en suis à ma 7e création
-(Lo-block, Lo-block, Lo-block) 5 h avant que la poule chante
+(Low-block, Low-block, Low-block) 5 h avant que la poule chante
 J'fais la purification
 Les démons, les esprits mauvais veulent me dja
 Déjà dans le ventre de maman j'étais djan
 Par ici on combat le diable par la diable
-Ils ont cité mon nom et je citerai leurs noms
 Ils sacrifient mouton, coq et chèvre
 Moi j'égorgerai que le bœuf
 Rap nécro-spirituel, on compte pas seulement sur nos dieux
@@ -136,7 +135,7 @@ ALK-BULAN, sur les terres de Kama
 J'm'arrête jamais, même si y'a l'feu rouge
 A-ALK-BULAN, BULAN-BULAN
 
-# Financé
+Financé
 Un problème, une solution
 Faut juste trouver le point G
 Et la startup est financée
@@ -145,7 +144,6 @@ Un problème, une solution
 Des contrats j'en veux à foison
 Silicon Valley ou sous-région
 
-# Couplet
 Zéro 1, venu au monde en temps de guerre, pas très loin du barrage de Nangbéto
 Pour rapper comme moi faut pas se lever tôt
 Mais pactiser avec l'ennemi du haut
