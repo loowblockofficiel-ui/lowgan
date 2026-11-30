@@ -56,7 +56,7 @@ Pour la mémoire et l'sang de nos pères`,
 
   "la-mue": `# Couplet
 J'avais pas un rond, j'dormais dans le fond du local
-Lo Ow Block, ils sont pas comme moi
+Low-Block, ils sont pas comme moi
 Au BM j'ai croisé BAMS
 Cellule de gauche dès le premier étage
 Jugé pour enlèvement et prise d'otage
