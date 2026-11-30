@@ -54,7 +54,15 @@ J'raconte ma vérité, j'suis pas là pour plaire
 Pour la mémoire et l'sang de nos pères
 Pour la mémoire et l'sang de nos pères`,
 
-  "la-mue": `# Couplet
+  "la-mue": `# Intro
+Low-Block, ils sont pas comme moi
+Cellule de gauche dès le premier étage
+18 ans ? J'faisais d'jà des brigandages
+(Loow)
+
+C'est Lowgan, c'est Lowgan
+
+# Couplet
 J'avais pas un rond, j'dormais dans le fond du local
 Low-Block, ils sont pas comme moi
 Au BM j'ai croisé BAMS
