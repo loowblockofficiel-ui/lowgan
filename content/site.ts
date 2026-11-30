@@ -100,7 +100,7 @@ export const site = {
   // ---------- 2. Sélection audio ----------
   extraits: {
     titre: "Les extraits",
-    intro: "Des extraits prêts, à écouter maintenant. Le reste est en cours de tri et de mixage.",
+    intro: "Cinq titres pour entrer dans mon univers. Certains ne sont pas encore mixés : écoutez l'écriture, la voix, l'énergie. Le reste de la palette vous attend dans le coffre-fort.",
     liste: [
       { id: "loowblock", titre: "Loowblock", style: "Rap hardcore", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/loowblock.mp3", cover: "/covers/loowblock.webp" },
       { id: "la-mue", titre: "La Mue", style: "Rap introspectif", lieu: "Hustler Fabrik Studio, Lomé", fichier: "/audio/la-mue.mp3", cover: "/covers/la-mue.webp" },
