@@ -38,6 +38,12 @@ J'raconte ma vérité, j'suis pas là pour plaire
 Pour la mémoire et l'sang de nos pères
 Pour la mémoire et l'sang de nos pères
 
+# (2X)
+(Loow) Loowblock
+Recherché, donc j'ai dû quitter le bloc
+Pour plumer leur sort, j'ai dû égorger le coq
+Et le marabout, marabout a fait le job
+
 # Couplet
 C'est plus un son, c'est mon acte de naissance, j'ai peu vu ma mère
 Contrairement aux barreaux d'la zonz
@@ -53,7 +59,7 @@ Conflagration, c'est nous qui sollicitent, j'sors la hache de Shango pour faire 
 J'suis grand l'Reuf à MD, j'bicravais d'la MD
 J'représente ma zone 10, fondateur d'M7C
 Comme Ateyaba j'ai struc tel génie
-Ou si j'en suis là, p't-être grâce à Béni...
+Ou si j'en suis là, peut-être grâce à Béni...
 
 # Refrain (2X)
 On s'en bat les yeukou de vos guerres
