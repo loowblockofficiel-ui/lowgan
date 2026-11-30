@@ -22,8 +22,8 @@ Tout est dans **`content/site.ts`**. Rien d'autre à toucher.
 ## Avant chaque publication : la vérification du contenu
 `npm test` vérifie `content/site.ts` : liens Instagram et YouTube remplis, sons, covers et photos présents, plus aucun « à fournir ». Si quelque chose manque, la publication s'arrête et l'onglet **Actions** dit quoi corriger.
 
-## Compteur de visites (GoatCounter) : désactivé
-Le fondateur a choisi de ne pas compter les visites. Le code est en place mais n'envoie rien. Pour l'activer un jour :
+## Compteur de visites (GoatCounter)
+- Liens par contact : envoyer https://lowganellsworth.africa/?de=getafrica (un mot différent par contact). Dans GoatCounter, la visite apparaît sous « /?de=getafrica » et les écoutes sous « ecoute-la-mue (getafrica) ».
 - Sans cookie et sans donnée personnelle : aucun bandeau de consentement n'est nécessaire.
 - Compte : visites, écoutes de chaque son (`ecoute-…`), clics WhatsApp, email, Instagram et YouTube (`clic-…`).
 - Lecture des chiffres : https://CODE.goatcounter.com (CODE = le nom choisi à la création du compte).

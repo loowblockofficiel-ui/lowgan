@@ -113,7 +113,7 @@ Passe ce contrôle et donne le résultat au fondateur, point par point. Il ne co
 
 - Œil de lune : séparateur fixe « matrice » dans les paroles (aucun mouvement). Idée du fondateur à rediscuter à l'étape des animations : un effet « matrice » court, joué une fois à l'ouverture des paroles, coupé si l'appareil demande moins de mouvement (demande une modification de la charte).
 
-- Compteur de visites : le fondateur n'en veut pas (30/11/2026) ; l'objectif se mesure aux réponses reçues sur WhatsApp et par email. Le code GoatCounter reste dans le site mais n'envoie rien tant que NEXT_PUBLIC_ANALYTICS_ID est vide. Le contrôle « Mesuré » des Règles M² est remplacé par ce choix.
+- Compteur de visites : d'abord écarté, puis demandé par le fondateur (30/11/2026) pour savoir si ses contacts ont ouvert la page. GoatCounter, sans cookie. Liens par contact : ?de=<mot> (ex. ?de=getafrica), ajouté aux visites et aux écoutes. Actif dès que NEXT_PUBLIC_ANALYTICS_ID est renseigné.
 
 - Moment immersif (choix du fondateur, 30/11/2026) : « accueil cinéma ». La photo d'accueil occupe tout l'écran, reste en place pendant un court défilement (pin ScrollTrigger, +70 %), passe de l'ombre (voile 0,82) à la lumière (0,4) et se rapproche (échelle 1 → 1,12). Le nom et les textes sont lisibles dès le départ. Image fixe si l'appareil demande moins de mouvement ou économise les données. Le « film au défilement » de la charte pourra le remplacer si le fondateur envoie une vidéo.
 
