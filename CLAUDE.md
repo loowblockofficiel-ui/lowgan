@@ -113,6 +113,8 @@ Passe ce contrôle et donne le résultat au fondateur, point par point. Il ne co
 
 - Œil de lune : séparateur fixe « matrice » dans les paroles (aucun mouvement). Idée du fondateur à rediscuter à l'étape des animations : un effet « matrice » court, joué une fois à l'ouverture des paroles, coupé si l'appareil demande moins de mouvement (demande une modification de la charte).
 
+- Compteur de visites : le fondateur n'en veut pas (30/11/2026) ; l'objectif se mesure aux réponses reçues sur WhatsApp et par email. Le code GoatCounter reste dans le site mais n'envoie rien tant que NEXT_PUBLIC_ANALYTICS_ID est vide. Le contrôle « Mesuré » des Règles M² est remplacé par ce choix.
+
 ## Informations pratiques (à utiliser telles quelles)
 - Numéro WhatsApp du bouton : +22899087474
 - Email de contact : Loowblock.officiel@gmail.com
