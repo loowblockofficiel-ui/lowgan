@@ -247,6 +247,8 @@ Madara l'avait prédit : bienvenue dans les Arcanes infinis
 Et si le soleil ainsi qu'la lune
 N'était pas juste une mise en garde
 Et un jour tu t'en rappelleras, que la lumière est l'ennemi du regard
+
+# Couplet
 Sous les masques d'écailles
 Les cordes invisibles tirent
 Sang-froid, regards immobiles
