@@ -14,7 +14,7 @@ KMT-Esprit
 # Couplet
 J'barra comme un noich, les poches sales ou bien propres
 Comme Dozo j'vais baiser la prod
-Et là tu t'demandes si j'ai le niveau ?
+Et là tu te demandes si j'ai le niveau ?
 T'inquiète pas que j'me bagarre comme le vieux Kimbo
 Enchanté, moi c'est Voldra, 2-Slice, Lowgan, Ellsworth, Big Mayce Kemet (Loow)
 Chef de la ZX, FR, Le Chant des morts 1.7 ZÉRO (Loow)
