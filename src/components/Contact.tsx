@@ -12,7 +12,7 @@ export default function Contact() {
   const clips = liens.youtube.filter((c) => rempli(c.url));
   const aDesLiens = rempli(liens.instagram) || clips.length > 0;
   return (
-    <section className="section" id="contact" aria-labelledby="contact-titre">
+    <section className="section" id="contact" aria-labelledby="contact-titre" data-apparition>
       <h2 className="titre" id="contact-titre">{contactSection.titre}</h2>
       <Photo photo={contactSection.photo} className="photo--section" />
       <p className="texte">{contactSection.texte}</p>

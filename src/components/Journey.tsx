@@ -5,7 +5,7 @@ import Photo from "./Photo";
 export default function Journey() {
   const { parcours } = site;
   return (
-    <section className="section" id="parcours" aria-labelledby="parcours-titre">
+    <section className="section" id="parcours" aria-labelledby="parcours-titre" data-apparition>
       <h2 className="titre" id="parcours-titre">{parcours.titre}</h2>
       {parcours.paragraphes.map((p) => (
         <p className="texte" key={p}>{p}</p>

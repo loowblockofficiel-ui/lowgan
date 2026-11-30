@@ -29,6 +29,11 @@ Le fondateur a choisi de ne pas compter les visites. Le code est en place mais n
 - Lecture des chiffres : https://CODE.goatcounter.com (CODE = le nom choisi à la création du compte).
 - Réglage : dans GitHub, **Settings → Secrets and variables → Actions → onglet Variables**, variable `NEXT_PUBLIC_ANALYTICS_ID` = CODE. Ce n'est pas un secret. Sans cette variable, rien n'est compté.
 
+## Animations
+- Bibliothèque unique : GSAP avec ScrollTrigger (paquet npm `gsap`), chargée après l'affichage de la page (src/lib/animations.ts).
+- Apparition des sections au défilement (attribut `data-apparition`), barre de progression et onde sonore du lecteur (src/components/AudioPlayer.tsx, sans bibliothèque).
+- Tout est coupé si l'appareil demande moins de mouvement (réglage « réduire les animations »).
+
 ## Discrétion
 La page est marquée « ne pas indexer » : Google et les autres moteurs ne l'affichent pas. Elle n'a pas de plan du site (sitemap). Le fichier robots.txt laisse passer les robots, pour que WhatsApp puisse afficher l'aperçu du lien.
 

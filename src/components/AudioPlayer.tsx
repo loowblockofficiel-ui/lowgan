@@ -31,7 +31,9 @@ export default function AudioPlayer() {
   const audio = useRef<HTMLAudioElement | null>(null);
   const [enCours, setEnCours] = useState<string | null>(null);
   const [joue, setJoue] = useState(false);
-  const [progression, setProgression] = useState(0);
+  const barre = useRef<HTMLSpanElement | null>(null);
+  const onde = useRef<HTMLSpanElement | null>(null);
+  const analyse = useRef<{ ctx: AudioContext; analyseur: AnalyserNode } | null>(null);
   const [textesOuverts, setTextesOuverts] = useState<string[]>([]);
 
   /** Ouvre ou ferme les paroles d'un son sans faire bouger la page : le bouton touché reste sous le doigt. */
@@ -58,26 +60,75 @@ export default function AudioPlayer() {
   useEffect(() => {
     const a = new Audio();
     a.preload = "none";
-    const maj = () => setProgression(a.duration ? a.currentTime / a.duration : 0);
     const fin = () => {
       setJoue(false);
-      setProgression(0);
+      if (barre.current) barre.current.style.transform = "scaleX(0)";
     };
-    a.addEventListener("timeupdate", maj);
+    const pause = () => setJoue(false);
+    const lecture = () => setJoue(true);
     a.addEventListener("ended", fin);
-    a.addEventListener("pause", () => setJoue(false));
-    a.addEventListener("play", () => setJoue(true));
+    a.addEventListener("pause", pause);
+    a.addEventListener("play", lecture);
     audio.current = a;
     return () => {
       a.pause();
-      a.removeEventListener("timeupdate", maj);
       a.removeEventListener("ended", fin);
+      a.removeEventListener("pause", pause);
+      a.removeEventListener("play", lecture);
     };
   }, []);
+
+  // Pendant la lecture : la barre or avance en continu et l'onde suit le son.
+  useEffect(() => {
+    const a = audio.current;
+    if (!a || !joue) return;
+    const mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const donnees = analyse.current ? new Uint8Array(analyse.current.analyseur.frequencyBinCount) : null;
+    let image = 0;
+    const tick = () => {
+      if (barre.current && a.duration) barre.current.style.transform = `scaleX(${a.currentTime / a.duration})`;
+      if (!mouvementReduit && analyse.current && donnees && onde.current) {
+        analyse.current.analyseur.getByteFrequencyData(donnees);
+        const barres = onde.current.children;
+        for (let i = 0; i < barres.length; i++) {
+          const v = donnees[Math.min(donnees.length - 1, i * 2 + 1)] / 255;
+          (barres[i] as HTMLElement).style.transform = `scaleY(${0.12 + v * 0.88})`;
+        }
+      }
+      image = requestAnimationFrame(tick);
+    };
+    image = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(image);
+  }, [joue, enCours]);
+
+  /** Branche l'analyse du son (pour l'onde) au premier toucher. Si le téléphone ne sait pas faire, le son joue quand même. */
+  function preparerAnalyse(a: HTMLAudioElement) {
+    if (analyse.current) {
+      void analyse.current.ctx.resume();
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const source = ctx.createMediaElementSource(a);
+      const analyseur = ctx.createAnalyser();
+      analyseur.fftSize = 64;
+      analyseur.smoothingTimeConstant = 0.8;
+      source.connect(analyseur);
+      analyseur.connect(ctx.destination);
+      void ctx.resume();
+      analyse.current = { ctx, analyseur };
+    } catch {
+      analyse.current = null;
+    }
+  }
 
   function basculer(id: string, src: string) {
     const a = audio.current;
     if (!a) return;
+    preparerAnalyse(a);
     if (enCours === id) {
       if (a.paused) void a.play();
       else a.pause();
@@ -86,13 +137,13 @@ export default function AudioPlayer() {
     a.pause();
     a.src = fichier(src);
     compterEvenement(`ecoute-${id}`);
+    if (barre.current) barre.current.style.transform = "scaleX(0)";
     setEnCours(id);
-    setProgression(0);
     void a.play();
   }
 
   return (
-    <section className="section" id="extraits" aria-labelledby="extraits-titre">
+    <section className="section" id="extraits" aria-labelledby="extraits-titre" data-apparition>
       <h2 className="titre" id="extraits-titre">{extraits.titre}</h2>
       <p className="intro">{extraits.intro}</p>
       <ol className="lecteur">
@@ -127,8 +178,15 @@ export default function AudioPlayer() {
                   {!e.fichier && <span className="piste__manque"> · {boutons.sonAFournir}</span>}
                 </span>
                 <span className="piste__barre" aria-hidden="true">
-                  <span style={{ width: `${actif ? progression * 100 : 0}%` }} />
+                  <span ref={actif ? barre : undefined} style={{ transform: "scaleX(0)" }} />
                 </span>
+                {actif && (
+                  <span className="piste__onde" ref={onde} aria-hidden="true">
+                    {Array.from({ length: 16 }, (_, i) => (
+                      <span key={i} />
+                    ))}
+                  </span>
+                )}
               </div>
               {paroles[e.id] && (
                 <button

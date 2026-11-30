@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anton, Space_Grotesk } from "next/font/google";
 import { site } from "@content/site";
 import Mesure from "@/components/Mesure";
+import Animations from "@/components/Animations";
 import "./globals.css";
 
 // Les polices sont téléchargées au moment de la construction et servies par le site lui-même.
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <Mesure />
+        <Animations />
       </body>
     </html>
   );
