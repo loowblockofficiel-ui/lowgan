@@ -218,7 +218,7 @@ RDB JDB, c'est le code
 RPDG Magl tu câble
 We l'équipe, on va péter le score
 En bagarre j'manie tous les sports
-Si t'es armé, gros, vaut mieux qu'tu l'sortes
+Si t'es armé, gros, vaut mieux qu'tu l'sorts
 Block
 J'mets les pieds au village, j'ressors rempli d'sorts
 Kamasien Lomésien
