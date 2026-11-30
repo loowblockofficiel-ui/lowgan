@@ -109,6 +109,8 @@ Passe ce contrôle et donne le résultat au fondateur, point par point. Il ne co
 - Paroles : « Voldra » reste dans les paroles affichées de Loowblock (choix du fondateur). La note « David Icke » d'Œil de lune n'est pas affichée.
 - Diffusion : la page n'est envoyée qu'à quelques contacts de Get Africa ; elle ne sera pas indexée par les moteurs de recherche (noindex, sans sitemap), à mettre en place à l'étape 3.
 
+- Publication : les corrections et ajouts demandés par le fondateur sont publiés directement sur main, sans lui redemander « publie » (consigne du fondateur, 30/11/2026). Restent soumis à son accord : le branchement du nom de domaine et l'annonce du site (Règles M²).
+
 ## Informations pratiques (à utiliser telles quelles)
 - Numéro WhatsApp du bouton : +22899087474
 - Email de contact : Loowblock.officiel@gmail.com
