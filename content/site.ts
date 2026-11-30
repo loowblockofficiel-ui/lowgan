@@ -115,7 +115,7 @@ export const site = {
     ],
     stylesTitre: "Styles",
     styles: ["Rap hardcore", "Rap introspectif", "Rap conscient", "Trap", "Rap souverain", "Drill"],
-    photo: { src: "/photos/parcours", alt: "Lowgan Ellsworth en tenue jaune brodée, assis à la portière d'un véhicule noir, devant un vieux mur" } as Photo,
+    photo: { src: "/photos/parcours", alt: "Lowgan Ellsworth en tenue jaune brodée, assis à la portière d'un véhicule noir, cagoule noire et lunettes dorées" } as Photo,
   },
 
   // ---------- 5. Contact ----------
