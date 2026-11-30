@@ -3,7 +3,15 @@
 // Les titres de parties (Couplet, Refrain…) commencent par "#".
 
 export const paroles: Record<string, string> = {
-  "loowblock": `# Couplet
+  "loowblock": `# Intro
+(3X) Esprit
+Kamasien
+(3X) Esprit
+Lomésien
+Low-Lowblock
+KMT-Esprit
+
+# Couplet
 J'barra comme un noich, les poches sales ou bien propres
 Comme Dozo j'vais baiser la prod
 Et là tu t'demandes si j'ai le niveau ?
