@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
 import { site } from "@content/site";
 import { paroles } from "@content/paroles";
 import Paroles from "./Paroles";
@@ -30,7 +31,28 @@ export default function AudioPlayer() {
   const [enCours, setEnCours] = useState<string | null>(null);
   const [joue, setJoue] = useState(false);
   const [progression, setProgression] = useState(0);
-  const [texteOuvert, setTexteOuvert] = useState<string | null>(null);
+  const [textesOuverts, setTextesOuverts] = useState<string[]>([]);
+
+  /** Ouvre ou ferme les paroles d'un son sans faire bouger la page : le bouton touché reste sous le doigt. */
+  function basculerTexte(id: string, bouton: HTMLElement) {
+    const avant = bouton.getBoundingClientRect().top;
+    setTextesOuverts(textesOuverts.includes(id) ? textesOuverts.filter((t) => t !== id) : [...textesOuverts, id]);
+    requestAnimationFrame(() => {
+      const apres = bouton.getBoundingClientRect().top;
+      if (apres !== avant) window.scrollBy(0, apres - avant);
+    });
+  }
+
+  /** Ferme les paroles depuis le bas du texte et ramène la vue sur le son. */
+  function fermerDepuisLeBas(id: string, bouton: HTMLElement) {
+    const piste = bouton.closest(".piste");
+    setTextesOuverts(textesOuverts.filter((t) => t !== id));
+    requestAnimationFrame(() => {
+      if (piste instanceof HTMLElement && piste.getBoundingClientRect().top < 0) {
+        piste.scrollIntoView({ block: "start" });
+      }
+    });
+  }
 
   useEffect(() => {
     const a = new Audio();
@@ -110,15 +132,20 @@ export default function AudioPlayer() {
                 <button
                   type="button"
                   className="piste__texte"
-                  aria-expanded={texteOuvert === e.id}
+                  aria-expanded={textesOuverts.includes(e.id)}
                   aria-controls={`paroles-${e.id}`}
-                  onClick={() => setTexteOuvert(texteOuvert === e.id ? null : e.id)}
+                  onClick={(ev: MouseEvent<HTMLButtonElement>) => basculerTexte(e.id, ev.currentTarget)}
                 >
-                  {texteOuvert === e.id ? boutons.fermerTexte : boutons.lireTexte}
+                  {textesOuverts.includes(e.id) ? boutons.fermerTexte : boutons.lireTexte}
                 </button>
               )}
-              {paroles[e.id] && texteOuvert === e.id && (
-                <Paroles id={`paroles-${e.id}`} titre={e.titre} texte={paroles[e.id]} />
+              {paroles[e.id] && textesOuverts.includes(e.id) && (
+                <div className="paroles__cadre">
+                  <Paroles id={`paroles-${e.id}`} titre={e.titre} texte={paroles[e.id]} />
+                  <button type="button" className="piste__texte paroles__fermer" onClick={(ev: MouseEvent<HTMLButtonElement>) => fermerDepuisLeBas(e.id, ev.currentTarget)}>
+                    {boutons.fermerTexte}
+                  </button>
+                </div>
               )}
             </li>
           );

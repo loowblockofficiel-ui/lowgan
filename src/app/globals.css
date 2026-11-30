@@ -310,8 +310,16 @@ h1.logo {
   border-color: var(--or);
   color: var(--or);
 }
-.paroles {
+.lecteur {
+  overflow-anchor: none;
+}
+.paroles__cadre {
   flex-basis: 100%;
+}
+.paroles__fermer {
+  margin: 1rem 0 0;
+}
+.paroles {
   background: var(--graphite);
   padding: 1.5rem;
   border-left: 2px solid var(--or);
@@ -414,5 +422,8 @@ h1.logo {
   .piste__texte {
     margin-left: calc(72px + 1rem);
     min-height: 44px;
+  }
+  .paroles__fermer {
+    margin-left: 0;
   }
 }
