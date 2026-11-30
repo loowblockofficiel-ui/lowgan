@@ -10,6 +10,8 @@ export type Photo = {
   src: string | null;
   /** Description de la photo pour les personnes qui ne la voient pas. */
   alt: string;
+  /** true = photo déjà retouchée aux couleurs du site : la page ne la désature pas une seconde fois. */
+  couleur?: boolean;
 };
 
 export type Extrait = {
@@ -75,7 +77,7 @@ export const site = {
   // ---------- 1. Accueil ----------
   accueil: {
     accroche: "Écoutez, puis dites-moi ce que vous en pensez.",
-    photo: { src: "/photos/accueil", alt: "Lowgan Ellsworth, capuche noire rabattue sur les yeux, au soleil dans une voiture" } as Photo,
+    photo: { src: "/photos/accueil", alt: "Lowgan Ellsworth, capuche noire rabattue sur les yeux, au soleil dans une voiture", couleur: true } as Photo,
   },
 
   // ---------- 2. Sélection audio ----------
@@ -114,8 +116,8 @@ export const site = {
       "Ellsworth, pour Ellsworth Raymond Johnson, dit Bumpy Johnson.",
     ],
     stylesTitre: "Styles",
-    styles: ["Rap hardcore", "Rap introspectif", "Rap conscient", "Trap", "Rap souverain", "Drill"],
-    photo: { src: "/photos/parcours", alt: "Lowgan Ellsworth en tenue jaune brodée, assis à la portière d'un véhicule noir, cagoule noire et lunettes dorées" } as Photo,
+    styles: ["Rap hardcore", "Rap introspectif", "Rap mélancolique", "Rap conscient", "Trap brute", "Rap souverain", "Drill"],
+    photo: { src: "/photos/parcours", alt: "Lowgan Ellsworth en tenue jaune brodée, assis à la portière d'un véhicule noir, cagoule noire et lunettes dorées", couleur: true } as Photo,
   },
 
   // ---------- 5. Contact ----------

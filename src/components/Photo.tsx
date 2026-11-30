@@ -16,7 +16,7 @@ export default function Photo({ photo, className = "", prioritaire = false, tail
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      className={`photo ${className}`}
+      className={`photo ${photo.couleur ? "photo--couleur " : ""}${className}`}
       src={fichier(`${photo.src}-640.webp`)}
       srcSet={`${fichier(`${photo.src}-640.webp`)} 640w, ${fichier(`${photo.src}-1080.webp`)} 1080w`}
       sizes={tailles}
