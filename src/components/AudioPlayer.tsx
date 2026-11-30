@@ -1,13 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { MouseEvent } from "react";
+import type { FormEvent, MouseEvent } from "react";
 import { site } from "@content/site";
 import { paroles } from "@content/paroles";
 import Paroles from "./Paroles";
 import Titre from "./Titre";
 import { fichier } from "@/lib/liens";
 import { compterEvenement } from "@/lib/mesure";
+
+/** 83 secondes → « 1:23 ». */
+function minutes(secondes: number): string {
+  if (!Number.isFinite(secondes)) return "0:00";
+  const s = Math.floor(secondes);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
 
 function IconeLecture() {
   return (
@@ -34,6 +41,8 @@ export default function AudioPlayer() {
   const [joue, setJoue] = useState(false);
   const barre = useRef<HTMLSpanElement | null>(null);
   const barreMini = useRef<HTMLSpanElement | null>(null);
+  const position = useRef<HTMLInputElement | null>(null);
+  const temps = useRef<HTMLSpanElement | null>(null);
   const section = useRef<HTMLElement | null>(null);
   const [sectionVisible, setSectionVisible] = useState(true);
   const verrouEcran = useRef<WakeLockSentinel | null>(null);
@@ -70,6 +79,8 @@ export default function AudioPlayer() {
       if (barre.current) barre.current.style.transform = "scaleX(0)";
     };
     const pause = () => setJoue(false);
+    const infos = () => afficherPosition(a);
+    a.addEventListener("loadedmetadata", infos);
     const lecture = () => setJoue(true);
     a.addEventListener("ended", fin);
     a.addEventListener("pause", pause);
@@ -80,6 +91,7 @@ export default function AudioPlayer() {
       a.removeEventListener("ended", fin);
       a.removeEventListener("pause", pause);
       a.removeEventListener("play", lecture);
+      a.removeEventListener("loadedmetadata", infos);
     };
   }, []);
 
@@ -128,6 +140,12 @@ export default function AudioPlayer() {
     });
     navigator.mediaSession.setActionHandler("play", () => void audio.current?.play());
     navigator.mediaSession.setActionHandler("pause", () => audio.current?.pause());
+    try {
+      navigator.mediaSession.setActionHandler("seekbackward", () => sauter(-15));
+      navigator.mediaSession.setActionHandler("seekforward", () => sauter(15));
+    } catch {
+      /* commandes non prises en charge par ce téléphone */
+    }
   }, [enCours]);
 
   // Le mini-lecteur n'apparaît que quand la liste des sons n'est plus à l'écran.
@@ -147,11 +165,7 @@ export default function AudioPlayer() {
     const donnees = analyse.current ? new Uint8Array(analyse.current.analyseur.frequencyBinCount) : null;
     let image = 0;
     const tick = () => {
-      if (a.duration) {
-        const t = `scaleX(${a.currentTime / a.duration})`;
-        if (barre.current) barre.current.style.transform = t;
-        if (barreMini.current) barreMini.current.style.transform = t;
-      }
+      afficherPosition(a);
       if (!mouvementReduit && analyse.current && donnees && onde.current) {
         analyse.current.analyseur.getByteFrequencyData(donnees);
         const barres = onde.current.children;
@@ -188,6 +202,33 @@ export default function AudioPlayer() {
     } catch {
       analyse.current = null;
     }
+  }
+
+  /** Met à jour la jauge, la barre et le temps affiché d'après la position du son. */
+  function afficherPosition(a: HTMLAudioElement) {
+    if (!a.duration) return;
+    const ratio = a.currentTime / a.duration;
+    const t = `scaleX(${ratio})`;
+    if (barre.current) barre.current.style.transform = t;
+    if (barreMini.current) barreMini.current.style.transform = t;
+    if (position.current && document.activeElement !== position.current) position.current.value = String(Math.round(ratio * 1000));
+    if (temps.current) temps.current.textContent = `${minutes(a.currentTime)} / ${minutes(a.duration)}`;
+  }
+
+  /** Recule ou avance de quelques secondes. */
+  function sauter(secondes: number) {
+    const a = audio.current;
+    if (!a || !a.duration) return;
+    a.currentTime = Math.min(Math.max(a.currentTime + secondes, 0), a.duration - 0.25);
+    afficherPosition(a);
+  }
+
+  /** La jauge glissée au doigt ou à la souris. */
+  function allerA(valeur: string) {
+    const a = audio.current;
+    if (!a || !a.duration) return;
+    a.currentTime = (Number(valeur) / 1000) * a.duration;
+    afficherPosition(a);
   }
 
   function basculer(id: string, src: string) {
@@ -249,9 +290,41 @@ export default function AudioPlayer() {
                   {e.style} · {e.lieu}
                   {!e.fichier && <span className="piste__manque"> · {boutons.sonAFournir}</span>}
                 </span>
-                <span className="piste__barre" aria-hidden="true">
-                  <span ref={actif ? barre : undefined} style={{ transform: "scaleX(0)" }} />
-                </span>
+                {actif ? (
+                  <div className="piste__controle">
+                    <div className="piste__curseur">
+                      <span className="piste__barre" aria-hidden="true">
+                        <span ref={barre} style={{ transform: "scaleX(0)" }} />
+                      </span>
+                      <input
+                        ref={position}
+                        className="piste__jauge"
+                        type="range"
+                        min={0}
+                        max={1000}
+                        step={1}
+                        defaultValue={0}
+                        aria-label={`${boutons.position} : ${e.titre}`}
+                        onInput={(ev: FormEvent<HTMLInputElement>) => allerA(ev.currentTarget.value)}
+                      />
+                    </div>
+                    <div className="piste__sauts">
+                      <button type="button" className="piste__saut" onClick={() => sauter(-15)} aria-label={boutons.reculerLong}>
+                        {boutons.reculer}
+                      </button>
+                      <span className="piste__temps" ref={temps} aria-hidden="true">
+                        0:00
+                      </span>
+                      <button type="button" className="piste__saut" onClick={() => sauter(15)} aria-label={boutons.avancerLong}>
+                        {boutons.avancer}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <span className="piste__barre" aria-hidden="true">
+                    <span style={{ transform: "scaleX(0)" }} />
+                  </span>
+                )}
                 {actif && (
                   <span className="piste__onde" ref={onde} aria-hidden="true">
                     {Array.from({ length: 16 }, (_, i) => (
@@ -297,6 +370,9 @@ export default function AudioPlayer() {
             <img className="mini__cover" src={fichier(courant.cover)} alt="" width={44} height={44} />
           )}
           <span className="mini__titre">{courant.titre}</span>
+          <button type="button" className="mini__saut" tabIndex={sectionVisible ? -1 : 0} onClick={() => sauter(-15)} aria-label={boutons.reculerLong}>
+            {boutons.reculer}
+          </button>
           <button
             type="button"
             className="mini__bouton"
@@ -305,6 +381,9 @@ export default function AudioPlayer() {
             aria-label={`${joue ? boutons.pause : boutons.lecture} : ${courant.titre}`}
           >
             {joue ? <IconePause /> : <IconeLecture />}
+          </button>
+          <button type="button" className="mini__saut" tabIndex={sectionVisible ? -1 : 0} onClick={() => sauter(15)} aria-label={boutons.avancerLong}>
+            {boutons.avancer}
           </button>
           <span className="mini__barre" aria-hidden="true">
             <span ref={barreMini} style={{ transform: "scaleX(0)" }} />

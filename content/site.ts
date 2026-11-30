@@ -83,6 +83,11 @@ export const site = {
     pause: "Pause",
     sonAFournir: "Son à fournir",
     lireTexte: "Lire le texte",
+    reculer: "−15 s",
+    avancer: "+15 s",
+    reculerLong: "Reculer de 15 secondes",
+    avancerLong: "Avancer de 15 secondes",
+    position: "Position dans le son",
     fermerTexte: "Fermer le texte",
   },
 

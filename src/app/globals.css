@@ -357,6 +357,94 @@ h1.logo {
   background: var(--or);
   transform-origin: left center;
 }
+/* Jauge réglable du son en cours : on la fait glisser au doigt ou à la souris */
+.piste__controle {
+  margin-top: 0.5rem;
+}
+.piste__curseur {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+}
+.piste__curseur .piste__barre {
+  width: 100%;
+  margin-top: 0;
+  height: 3px;
+}
+.piste__jauge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.piste__jauge::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+.piste__jauge::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+.piste__jauge::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 7px;
+  background: var(--or);
+  border: 0;
+  border-radius: 0;
+}
+.piste__jauge::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--or);
+  border: 0;
+  border-radius: 0;
+}
+.piste__sauts {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+.piste__saut,
+.mini__saut {
+  min-width: 52px;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--cendre);
+  border-radius: 0;
+  background: transparent;
+  color: var(--blanc);
+  font-family: var(--police-texte), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.piste__saut:hover,
+.mini__saut:hover {
+  border-color: var(--or);
+  color: var(--or);
+}
+.piste__temps {
+  flex: 1;
+  text-align: center;
+  color: var(--cendre);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.mini__saut {
+  flex: none;
+  min-width: 48px;
+}
+
 /* Onde sonore : fines barres or qui suivent le son pendant l'écoute */
 .piste__onde {
   display: flex;
