@@ -481,6 +481,28 @@ h1.logo {
   margin: 0;
 }
 
+/* ---------- Téléphone, section Contact : la photo juste sous le titre ---------- */
+@media (max-width: 999px) {
+  .section__grille--inverse {
+    display: flex;
+    flex-direction: column;
+  }
+  .section__grille--inverse .section__tete,
+  .section__grille--inverse .section__corps {
+    display: contents;
+  }
+  .section__grille--inverse .section__tete > * {
+    order: 3;
+  }
+  .section__grille--inverse .titre {
+    order: 1;
+  }
+  .section__grille--inverse .photo-cadre {
+    order: 2;
+    margin: 0 0 2.5rem;
+  }
+}
+
 /* ---------- Ordinateur ---------- */
 @media (min-width: 1000px) {
   /* Accueil : le nom à gauche sur le noir, la photo à droite sur toute la hauteur */
